@@ -124,7 +124,7 @@ export default function FlyingPapers() {
         return {
           m, mat, up: i % 2 ? 1 : -1, band: 0.35 + ((i * 0.37) % 1) * 0.55,
           z: -2.5 + ((i * 0.53) % 1) * 2.5, speed: 0.03 + ((i * 0.29) % 1) * 0.025, u: (i / N + (i % 2) * 0.07) % 1, k: 0,
-          s: (phone ? 0.75 : 1) + ((i * 0.43) % 1) * 0.3, rx: (i % 5) * 0.4, ry: (i % 3) * 0.7, rz: (i % 4) * 0.5,
+          s: (phone ? 0.5 : 1) + ((i * 0.43) % 1) * (phone ? 0.18 : 0.3), rx: (i % 5) * 0.4, ry: (i % 3) * 0.7, rz: (i % 4) * 0.5,
         };
       });
 
@@ -159,12 +159,15 @@ export default function FlyingPapers() {
           q.u = (q.u + dt * q.speed * (1 - k)) % 1;
           const d = cam.position.z - q.z, hw = tanH * d * cam.aspect, hh = tanH * d;
           const margin = q.s * 1.4;                                // fully off-screen before it wraps round
-          const fx = -hw - margin + q.u * (hw + margin) * 2;
-          const fy = q.up * hh * q.band + Math.sin(t * 0.5 + i) * 0.18;
+          // tall, narrow screens: the sheets float upward in lanes that stay inside the screen width
+          const tall = cam.aspect < 0.85;
+          const lane = (((i * 0.618) % 1) * 2 - 1) * Math.max(0, hw - q.s * 0.75);
+          const fx = tall ? lane + Math.sin(t * 0.4 + i) * 0.08 : -hw - margin + q.u * (hw + margin) * 2;
+          const fy = tall ? -hh - margin + q.u * (hh + margin) * 2 : q.up * hh * q.band + Math.sin(t * 0.5 + i) * 0.18;
           const a = (i / N) * Math.PI * 2 + spin - Math.PI / 2;
           const tx = cx + Math.cos(a) * R * 0.74, ty = cy + Math.sin(a) * R * 0.74;
           q.m.position.set(fx + (tx - fx) * k, fy + (ty - fy) * k, q.z * (1 - k));
-          const tumble = 1 - k;
+          const tumble = (1 - k) * (tall ? 0.55 : 1);
           q.m.rotation.set(
             Math.sin(t * 0.6 + q.rx) * 0.8 * tumble,
             (Math.sin(t * 0.45 + q.ry) * 0.7 + q.u * 1.1) * tumble,
