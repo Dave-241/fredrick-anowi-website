@@ -3,7 +3,7 @@
    Each sheet is a real paper of his, printed on a canvas texture and bent in a shader. */
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { FLY_WORDS, PUBS, METRICS } from "@/lib/content";
+import { FLY_WORDS, METRICS } from "@/lib/content";
 
 const VERT = /* glsl */ `
   uniform float uTime; uniform float uBend; uniform float uPhase; uniform float uCurl;
@@ -37,30 +37,20 @@ const FRAG = /* glsl */ `
     gl_FragColor = vec4(col*l, 1.0);
   }`;
 
-function paperTexture(title: string, journal: string, year: number, seed: number) {
+function paperTexture(seed: number) {
   const c = document.createElement("canvas");
   c.width = 384; c.height = 504;
   const g = c.getContext("2d")!;
   g.fillStyle = "#fcfbf7"; g.fillRect(0, 0, c.width, c.height);
-  g.fillStyle = "#6f7a5a"; g.font = "600 13px Georgia, serif";
-  g.fillText(`${journal}`.slice(0, 44).toUpperCase(), 28, 40);
-  g.fillText(String(year), c.width - 64, 40);
-  g.fillStyle = "#c9cdbd"; g.fillRect(28, 50, c.width - 56, 1.2);
-  g.fillStyle = "#23281b"; g.font = "500 21px Georgia, serif";
-  const words = title.split(" "); let line = "", y = 88; const max = c.width - 56;
-  for (const w of words) {
-    const test = line ? `${line} ${w}` : w;
-    if (g.measureText(test).width > max) { g.fillText(line, 28, y); line = w; y += 26; if (y > 190) { line += "…"; break; } }
-    else line = test;
-  }
-  g.fillText(line, 28, y);
-  y += 30;
-  let r = seed;
+  let r = seed * 97 + 13;
   const rand = () => ((r = (r * 9301 + 49297) % 233280) / 233280);
-  g.fillStyle = "#d8dacd";
-  for (let i = 0; y < c.height - 40; i++) {
+  const max = c.width - 64;
+  g.fillStyle = "#e4e5dc"; g.fillRect(32, 40, max * 0.55, 12); g.fillRect(32, 60, max * 0.35, 12);
+  let y = 100;
+  g.fillStyle = "#ecece4";
+  for (let i = 0; y < c.height - 44; i++) {
     const w = i % 7 === 6 ? max * (0.3 + rand() * 0.4) : max * (0.86 + rand() * 0.14);
-    g.fillRect(28, y, w, 5); y += i % 7 === 6 ? 22 : 12;
+    g.fillRect(32, y, w, 5); y += i % 7 === 6 ? 24 : 13;
   }
   return c;
 }
@@ -92,23 +82,24 @@ export default function FlyingPapers() {
       const scene = new THREE.Scene();
       const cam = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
       cam.position.set(0, 0, 10);
-      const N = phone ? 9 : 16;
-      const pubs = [...PUBS].sort((a, b) => b.cites - a.cites || b.year - a.year).slice(0, N);
+      const N = phone ? 5 : 7;
       const geo = new THREE.PlaneGeometry(1, 1.31, 22, 26);
-      type P = { m: any; mat: any; lane: number; z: number; speed: number; ph: number; s: number; rx: number; ry: number; rz: number; sx: number; sy: number; sr: number };
-      const papers: P[] = pubs.map((pub, i) => {
-        const tex = new THREE.CanvasTexture(paperTexture(pub.title, pub.journal, pub.year, i + 3));
+      type P = { m: any; mat: any; up: number; band: number; z: number; speed: number; u: number; k: number; s: number; rx: number; ry: number; rz: number; sx: number; sy: number; sr: number };
+      const papers: P[] = Array.from({ length: N }, (_, i) => {
+        const tex = new THREE.CanvasTexture(paperTexture(i + 3));
         tex.anisotropy = 4; tex.colorSpace = THREE.SRGBColorSpace;
         const mat = new THREE.ShaderMaterial({
-          vertexShader: VERT, fragmentShader: FRAG, side: THREE.DoubleSide,
+          vertexShader: VERT, fragmentShader: FRAG, side: THREE.DoubleSide, depthTest: false, depthWrite: false,
           uniforms: { uTime: { value: 0 }, uBend: { value: 1 }, uPhase: { value: i * 1.7 }, uCurl: { value: 0.4 + (i % 3) * 0.25 }, uTex: { value: tex }, uLight: { value: new THREE.Vector3(-0.4, 0.6, 1) } },
         });
         const m = new THREE.Mesh(geo, mat);
         scene.add(m);
         return {
-          m, mat, lane: ((i * 0.618) % 1) * 2 - 1, z: -3 + ((i * 0.37) % 1) * 4.5, speed: 0.05 + ((i * 0.29) % 1) * 0.05, ph: (i * 0.137) % 1,
-          s: (phone ? 0.95 : 1.05) + ((i * 0.43) % 1) * 0.55, rx: (i % 5) * 0.4, ry: (i % 3) * 0.7, rz: (i % 4) * 0.5,
-          sx: ((i % 5) - 2) * 0.03, sy: (phone ? -1.25 : -1.15) + i * 0.018, sr: (((i * 0.71) % 1) - 0.5) * 0.26,
+          m, mat,
+          up: i % 2 ? 1 : -1, band: 0.5 + ((i * 0.37) % 1) * 0.4,          // keep clear of the words in the middle
+          z: -2 + ((i * 0.53) % 1) * 3, speed: 0.035 + ((i * 0.29) % 1) * 0.03, u: (i / N + (i % 2) * 0.07) % 1, k: 0,
+          s: (phone ? 0.85 : 1) + ((i * 0.43) % 1) * 0.3, rx: (i % 5) * 0.4, ry: (i % 3) * 0.7, rz: (i % 4) * 0.5,
+          sx: ((i % 3) - 1) * 0.04, sy: (phone ? -1.35 : -1.25) + i * 0.025, sr: (((i * 0.71) % 1) - 0.5) * 0.22,
         };
       });
 
@@ -122,30 +113,39 @@ export default function FlyingPapers() {
 
       const ss = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
       const t0 = performance.now();
+      let last = t0;
+      const fovT = Math.tan((35 * Math.PI) / 360);
       const loop = () => {
         raf = requestAnimationFrame(loop);
-        if (!visible) return;
-        const t = (performance.now() - t0) / 1000;
-        const halfW = (Math.tan((35 * Math.PI) / 360) * 10) * cam.aspect + 2.2;
-        const k = ss(0.56, 0.86, prog);
+        if (!visible) { last = performance.now(); return; }
+        const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now;
+        const t = (now - t0) / 1000;
+        const K = ss(0.55, 0.85, prog);
         papers.forEach((q, i) => {
-          const u = (q.ph + t * q.speed + prog * 0.6) % 1;
-          const fx = -halfW + u * halfW * 2;
-          const fy = q.lane * (phone ? 2.6 : 2.2) + Math.sin(t * 0.6 + i) * 0.25 + (u - 0.5) * -0.6;
-          const sx = q.sx, sy = q.sy;
-          q.m.position.set(fx + (sx - fx) * k, fy + (sy - fy) * k, q.z + (0.02 * i - q.z) * k);
+          // each sheet joins the stack a little after the one before it, and eases in (never jumps)
+          const target = Math.min(1, Math.max(0, K * 1.5 - (i / N) * 0.5));
+          q.k += (target - q.k) * Math.min(1, dt * 4);
+          const k = q.k * q.k * (3 - 2 * q.k);
+          q.u = (q.u + dt * q.speed * (1 - k)) % 1;
+          const d = cam.position.z - q.z, hw = fovT * d * cam.aspect, hh = fovT * d;
+          const margin = q.s * 1.4;                          // fully off-screen before it wraps round
+          const fx = -hw - margin + q.u * (hw + margin) * 2;
+          const fy = q.up * hh * q.band + Math.sin(t * 0.5 + i) * 0.18;
+          q.m.position.set(fx + (q.sx - fx) * k, fy + (q.sy - fy) * k, q.z + (0.4 + i * 0.03 - q.z) * k);
           const tumble = 1 - k;
           q.m.rotation.set(
-            (Math.sin(t * 0.7 + q.rx) * 0.9) * tumble,
-            (Math.sin(t * 0.5 + q.ry) * 0.8 + u * 1.2) * tumble,
-            (Math.sin(t * 0.4 + q.rz) * 0.7 - 0.3) * tumble + q.sr * k
+            Math.sin(t * 0.6 + q.rx) * 0.8 * tumble,
+            (Math.sin(t * 0.45 + q.ry) * 0.7 + q.u * 1.1) * tumble,
+            (Math.sin(t * 0.35 + q.rz) * 0.6 - 0.25) * tumble + q.sr * k
           );
-          const s = q.s + ((phone ? 1.05 : 1.25) - q.s) * k;
-          q.m.scale.set(s, s, s);
+          const sc = q.s + ((phone ? 1 : 1.15) - q.s) * k;
+          q.m.scale.set(sc, sc, sc);
           q.mat.uniforms.uTime.value = t;
-          q.mat.uniforms.uBend.value = 1 - k * 0.95;
-          q.mat.uniforms.uCurl.value = (0.4 + (i % 3) * 0.25) * (1 - k) + 0.05 * k;
+          q.mat.uniforms.uBend.value = 1 - k * 0.96;
+          q.mat.uniforms.uCurl.value = (0.4 + (i % 3) * 0.25) * (1 - k) + 0.04 * k;
         });
+        // paint far-to-near so sheets never cut through each other
+        [...papers].sort((a, b) => a.m.position.z - b.m.position.z).forEach((q, o) => (q.m.renderOrder = o));
         renderer.render(scene, cam);
       };
       loop();

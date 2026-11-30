@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/fraunces/full.css";
-import "@fontsource-variable/fraunces/full-italic.css";
-import "@fontsource-variable/caveat/index.css";
+import "@fontsource/instrument-serif/400.css";
+import "@fontsource/instrument-serif/400-italic.css";
+import "@fontsource-variable/special-gothic/wdth.css";
 import "./globals.css";
 import Motion from "@/components/Motion";
-import { TopBar, Footer, Preloader } from "@/components/Chrome";
+import { TopBar, Footer } from "@/components/Chrome";
 import PaperSheet from "@/components/PaperSheet";
 import { PERSON } from "@/lib/content";
 
@@ -33,11 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   };
   return (
     <html lang="en">
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: `try{if(sessionStorage.getItem('seen'))document.documentElement.classList.add('seen')}catch(e){}` }} />
-      </head>
       <body>
-        <Preloader />
         <TopBar />
         <main>{children}</main>
         <Footer />

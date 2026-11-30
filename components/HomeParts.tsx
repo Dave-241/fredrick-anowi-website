@@ -17,35 +17,45 @@ function Clock() {
 }
 
 export function Hero() {
-  const notes = HERO.notes;
-  const spots = [[6, 30, -8], [80, 22, 6], [12, 62, 5], [84, 58, -6], [70, 80, 4], [22, 84, -4], [40, 18, 3], [58, 70, -3], [90, 40, 8]];
   return (
     <section className="hero">
       <div className="hero-meta">
-        <b>{PERSON.full}.</b>
-        <span className="hm-2">{HERO.kicker}.</span>
+        <b>{PERSON.full}</b>
+        <span className="hm-2">{HERO.kicker}</span>
         <Clock />
         <b className="hm-4">Agulu, Anambra</b>
       </div>
-      <p className="hero-kicker rv">Prof. Sir <em>Fredrick Chinedu</em></p>
-      <h1 className="hero-title" aria-label={`${PERSON.full}, ${PERSON.title}`}>
-        {"ANOWI".split("").map((c, i) => <span key={i} style={{ ["--i" as any]: i }}>{c}</span>)}
-      </h1>
+      <p className="hero-kicker">Prof. Sir <em>Fredrick Chinedu</em></p>
+      <h1 className="hero-title" data-par="-0.08" aria-label={`${PERSON.full}, ${PERSON.title}`}>ANOWI</h1>
       <div className="hero-sprig" aria-hidden><Botanical kind="sprig" seed={11} wash="#cfe9a8" /></div>
-      <div className="hero-portrait" data-par="0.06">
+      <div className="hero-portrait">
         <img src="/img/portrait-cut.webp" alt={PERSON.full} width={1091} height={862} fetchPriority="high" />
       </div>
-      {notes.map((n, i) => (
-        <span key={n} className="note" style={{ left: `${spots[i][0]}%`, top: `${spots[i][1]}%`, ["--r" as any]: `${spots[i][2]}deg`, ["--d" as any]: `${0.6 + i * 0.12}s` }}>{n}</span>
-      ))}
-      {[["8%", "38%", "#a9e6b0", 0.5, 0], ["86%", "14%", "#d6ec8f", 0.8, 1], ["74%", "64%", "#ffe27a", 0.35, 2], ["16%", "74%", "#9fdcf0", 0.65, 3]].map(([l, t, h, p, i]) => (
-        <div key={String(i)} className="leaf-float" style={{ left: l as string, top: t as string, ["--k" as any]: i }} data-par={String(p)}><LooseLeaf hue={h as string} /></div>
-      ))}
+      <div className="leaf-float l1" data-par="0.5" aria-hidden><LooseLeaf hue="#a9e6b0" /></div>
+      <div className="leaf-float l2" data-par="0.7" aria-hidden><LooseLeaf hue="#ffe27a" /></div>
       <div className="hero-foot">
-        <p className="hero-lead rv" data-delay="200">{HERO.lead}</p>
-        <div className="scroll-cue" aria-hidden><span>s</span><span>c</span><span>r</span><span>o</span><span>l</span><span>l</span><i /></div>
+        <p className="hero-lead">{HERO.lead}</p>
       </div>
     </section>
+  );
+}
+
+/** Where he works, drawn like a map reading. */
+export function Coords() {
+  return (
+    <div className="coords">
+      <div className="c-cell"><small>Latitude</small><b>{PERSON.coords[0]}</b></div>
+      <svg className="compass" viewBox="0 0 100 100" aria-hidden data-par="0.6">
+        <circle cx="50" cy="50" r="46" />
+        <circle cx="50" cy="50" r="34" className="thin" />
+        {Array.from({ length: 24 }, (_, i) => <line key={i} x1="50" y1="6" x2="50" y2={i % 6 ? 10 : 14} transform={`rotate(${i * 15} 50 50)`} />)}
+        <path d="M50,16 L57,50 L50,84 L43,50 Z" className="needle" />
+        <path d="M50,16 L57,50 L43,50 Z" className="north" />
+        <text x="50" y="30" textAnchor="middle">N</text>
+      </svg>
+      <div className="c-cell"><small>Longitude</small><b>{PERSON.coords[1]}</b></div>
+      <p className="c-place">Faculty of Pharmaceutical Sciences · Agulu, Anambra State</p>
+    </div>
   );
 }
 
@@ -55,13 +65,12 @@ export function Trail() {
   const path = useRef<SVGPathElement>(null);
   const [k, setK] = useState(0);
   const n = JOURNEY.length;
-  const pts = JOURNEY.map((_, i) => ({ x: i % 2 ? 72 : 28, y: ((i + 0.5) / n) * 100 }));
-  // a wandering trail through the milestones: S-curves with a little wobble, like a path on a map
-  let d = `M50,0 C50,${pts[0].y * 0.6} ${pts[0].x},${pts[0].y * 0.3} ${pts[0].x},${pts[0].y}`;
+  const pts = JOURNEY.map((_, i) => ({ x: i % 2 ? 63 : 37, y: ((i + 0.5) / n) * 100 }));
+  // a smooth trail that swings from one milestone to the next
+  let d = `M50,0 C50,${pts[0].y * 0.6} ${pts[0].x},${pts[0].y * 0.4} ${pts[0].x},${pts[0].y}`;
   for (let i = 1; i < n; i++) {
-    const a = pts[i - 1], b = pts[i], dy = b.y - a.y, w = i % 2 ? 7 : -7;
-    d += ` C${a.x},${a.y + dy * 0.45} ${(a.x + b.x) / 2 + w},${a.y + dy * 0.35} ${(a.x + b.x) / 2},${a.y + dy * 0.5}`;
-    d += ` S${b.x},${b.y - dy * 0.45} ${b.x},${b.y}`;
+    const a = pts[i - 1], b = pts[i], dy = b.y - a.y;
+    d += ` C${a.x},${a.y + dy * 0.55} ${b.x},${b.y - dy * 0.55} ${b.x},${b.y}`;
   }
   d += ` C${pts[n - 1].x},${pts[n - 1].y + 4} 50,96 50,100`;
 
@@ -97,76 +106,57 @@ export function Trail() {
   );
 }
 
-/* ---------- specimens: pinned on desktop, stacked on phones ---------- */
-function SlideCard({ code, latin, count }: { code: string; latin: string; count: number }) {
-  return (
-    <div className="slide">
-      <div className="slide-top"><span>{code}</span><b>A</b></div>
-      <div className="slide-win"><Botanical kind="sprig" seed={code.length * 3} wash="#55663b" /></div>
-      <div className="slide-name">{latin}</div>
-      <div className="slide-n">{count} {count === 1 ? "paper" : "papers"}</div>
-    </div>
-  );
-}
-
-function SpecimenText({ s, i }: { s: (typeof SPECIMENS)[number]; i: number }) {
-  const n = papersFor(s.latin).length;
+/* ---------- specimens: a staggered wall of herbarium sheets ---------- */
+export function SpecimenGrid() {
   return (
     <>
-      <p className="label">Specimen {String(i + 1).padStart(2, "0")} · {s.family}</p>
-      <h3 className="sp-name"><i>{s.latin}</i></h3>
-      {s.common && <p className="sp-common">{s.common}</p>}
-      <p className="sp-text">{s.text}</p>
-      <div className="sp-tags">{s.tested.map((t) => <span key={t} className="tag">{t}</span>)}</div>
-      <Link className="btn" href={`/publications?plant=${encodeURIComponent(s.latin)}`}><span>See the {n} {n === 1 ? "paper" : "papers"}</span><i>→</i></Link>
-    </>
-  );
-}
-
-export function Specimens() {
-  const sec = useRef<HTMLElement>(null);
-  const [cur, setCur] = useState(0);
-  useEffect(() => {
-    const el = sec.current!;
-    const f = () => {
-      const r = el.getBoundingClientRect();
-      const v = Math.min(0.999, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
-      setCur(Math.floor(v * SPECIMENS.length));
-    };
-    f(); addEventListener("scroll", f, { passive: true });
-    return () => removeEventListener("scroll", f);
-  }, []);
-  const go = (i: number) => {
-    const el = sec.current!; const top = el.getBoundingClientRect().top + scrollY;
-    const y = top + ((i + 0.5) / SPECIMENS.length) * (el.offsetHeight - innerHeight);
-    const l = (window as any).__lenis; l ? l.scrollTo(y) : scrollTo({ top: y, behavior: "smooth" });
-  };
-  const s = SPECIMENS[cur];
-  return (
-    <>
-      <section className="specs" ref={sec} style={{ ["--n" as any]: SPECIMENS.length }} aria-label="Plants he studies">
-        <div className="specs-pin">
-          <div className="specs-art">
-            {SPECIMENS.map((x, i) => (
-              <div key={x.id} className={`specs-plate${i === cur ? " on" : ""}`}><Botanical kind={x.kind} seed={i + 2} wash={x.wash} label={`Drawing of ${x.latin}`} /></div>
-            ))}
-            <div className="specs-slide" key={s.id}><SlideCard code={s.code} latin={s.latin} count={papersFor(s.latin).length} /></div>
-          </div>
-          <div className="specs-copy" key={s.id}><SpecimenText s={s} i={cur} /></div>
-          <div className="specs-dots" role="tablist" aria-label="Choose a plant">
-            {SPECIMENS.map((x, i) => <button key={x.id} className={i === cur ? "on" : ""} onClick={() => go(i)} aria-label={x.latin} />)}
-          </div>
-        </div>
-      </section>
-      <section className="specs-m" aria-label="Plants he studies">
-        {SPECIMENS.map((x, i) => (
-          <article key={x.id} className="spm rv">
-            <div className="spm-art"><Botanical kind={x.kind} seed={i + 2} wash={x.wash} label={`Drawing of ${x.latin}`} /></div>
-            <div className="spm-copy"><SpecimenText s={x} i={i} /></div>
-          </article>
+      <div className="herbs">
+        {SPECIMENS.map((x, i) => {
+          const n = papersFor(x.latin).length;
+          return (
+            <Link key={x.id} href={`/publications?plant=${encodeURIComponent(x.latin)}`} className={`hs rv c${i % 3}`} data-delay={String((i % 3) * 90)} style={{ ["--wash" as any]: x.wash }}>
+              <div className="hs-img">
+                {x.photo ? <img src={x.photo} alt={`${x.latin}`} loading="lazy" /> : <div className="hs-draw bt-wrap"><Botanical kind={x.kind} seed={i + 2} wash={x.wash} label={`Drawing of ${x.latin}`} /></div>}
+                <span className="hs-tape" aria-hidden />
+                <span className="hs-no">No. {String(i + 1).padStart(2, "0")}</span>
+              </div>
+              <div className="hs-label">
+                <p className="hs-fam">{x.family}{x.common ? ` · ${x.common}` : ""}</p>
+                <h3><i>{x.latin}</i></h3>
+                <p className="hs-text">{x.text}</p>
+                <div className="hs-tags">{x.tested.map((t) => <span key={t} className="tag">{t}</span>)}</div>
+                <span className="hs-go">See the {n} {n === 1 ? "paper" : "papers"}<i>→</i></span>
+              </div>
+            </Link>
+          );
+        })}
+      </div>
+      <p className="credits">
+        Plant photos: {SPECIMENS.filter((x) => x.credit).map((x, i, a) => (
+          <span key={x.id}><a href={x.creditUrl} target="_blank" rel="noreferrer"><i>{x.latin}</i>, {x.credit!.replace(/^Photo: /, "")}</a>{i < a.length - 1 ? "; " : ". "}</span>
         ))}
-      </section>
+        <i>Buchholzia coriacea</i> drawn for this site.
+      </p>
     </>
+  );
+}
+
+/* ---------- students ---------- */
+export function StudentCards() {
+  return (
+    <div className="stc">
+      {THESES.map((t, i) => (
+        <article key={t.title} className={`stc-card rv ${t.status === "Completed" ? "done" : "grow"}`} data-delay={String((i % 3) * 80)}>
+          <div className="stc-top">
+            <span className={`pill ${t.status === "Completed" ? "done" : "grow"}`}><b />{t.status === "Completed" ? "Completed · published" : "In progress"}</span>
+            <span className="stc-lv">{t.level}</span>
+          </div>
+          <h3><i>{t.plant}</i></h3>
+          <p className="stc-t">{t.title}</p>
+          <p className="stc-who">{t.student} · {t.year}</p>
+        </article>
+      ))}
+    </div>
   );
 }
 

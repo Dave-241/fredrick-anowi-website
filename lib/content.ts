@@ -73,6 +73,12 @@ export const JOURNEY = [
   { year: "Now", title: "Professor", text: "Professor of Pharmacognosy & Traditional Medicine, supervising the next generation of PhDs." },
 ];
 
+export const PHOTOS = {
+  mortar: "https://images.unsplash.com/photo-1492552085122-36706c238263?w=1400&q=75&auto=format&fit=crop",
+  flasks: "https://images.unsplash.com/photo-1609138429624-82b48e5f4cb0?w=1400&q=75&auto=format&fit=crop",
+  glassware: "https://images.unsplash.com/photo-1614283226124-5a2f0f23752b?w=1400&q=75&auto=format&fit=crop",
+};
+
 export const STORY =
   "Somewhere between the forest and the pharmacy shelf, a leaf becomes a medicine. He has spent his life on that road.";
 
@@ -80,24 +86,26 @@ export const STORY =
 export type Specimen = {
   id: string; latin: string; common: string; family: string; kind: "nauclea" | "baphia" | "garcinia" | "buchholzia" | "moringa" | "picralima";
   wash: string; code: string; tested: string[]; text: string;
+  photo?: string; credit?: string; creditUrl?: string;
 };
+const WM = (path: string) => `https://upload.wikimedia.org/wikipedia/commons/thumb/${path}/960px-${path.split("/").pop()}`;
 export const SPECIMENS: Specimen[] = [
-  { id: "baphia", latin: "Baphia pubescens", common: "", family: "Leguminosae", kind: "baphia", wash: "#ffe27a", code: "PHD · 2019",
+  { id: "baphia", photo: WM("1/1e/Baphia_pubescens-NMNH-13241545.jpg"), credit: "Herbarium sheet, Smithsonian NMNH (CC0)", creditUrl: "https://commons.wikimedia.org/wiki/File:Baphia_pubescens-NMNH-13241545.jpg", latin: "Baphia pubescens", common: "", family: "Leguminosae", kind: "baphia", wash: "#ffe27a", code: "PHD · 2019",
     tested: ["Antipyretic", "Analgesic", "Anti-inflammatory", "Antimalarial", "Toxicology"],
     text: "The plant of his doctorate. Over a decade he has tested its leaves for fever, pain, swelling and malaria, and measured how safe they are." },
-  { id: "nauclea", latin: "Nauclea latifolia", common: "African peach", family: "Rubiaceae", kind: "nauclea", wash: "#a9e6b0", code: "NAU · 2012",
+  { id: "nauclea", photo: WM("c/c2/Sarcocephalus_latifolius_MS_0970.jpg"), credit: "Photo: Marco Schmidt (CC BY-SA 3.0)", creditUrl: "https://commons.wikimedia.org/wiki/File:Sarcocephalus_latifolius_MS_0970.jpg", latin: "Nauclea latifolia", common: "African peach", family: "Rubiaceae", kind: "nauclea", wash: "#a9e6b0", code: "NAU · 2012",
     tested: ["Antimicrobial", "Antimalarial"],
     text: "Leaves and stem bark, extracted with one solvent after another, tested against bacteria, fungi and the malaria parasite." },
-  { id: "garcinia", latin: "Garcinia kola", common: "Bitter kola", family: "Clusiaceae", kind: "garcinia", wash: "#f6c59b", code: "GK · 2013",
+  { id: "garcinia", photo: WM("1/1b/Garcinia_Kola_Fruits_m%C3%BBrs.jpg"), credit: "Photo: Hiobson (CC BY-SA 4.0)", creditUrl: "https://commons.wikimedia.org/wiki/File:Garcinia_Kola_Fruits_m%C3%BBrs.jpg", latin: "Garcinia kola", common: "Bitter kola", family: "Clusiaceae", kind: "garcinia", wash: "#f6c59b", code: "GK · 2013",
     tested: ["Antimicrobial", "Gastric acid", "Cough"],
     text: "The bitter kola every Nigerian knows. He studied its seed extracts on microbes, on stomach acid and on the throat." },
   { id: "buchholzia", latin: "Buchholzia coriacea", common: "Wonderful kola", family: "Capparaceae", kind: "buchholzia", wash: "#9fdcf0", code: "BC · 2012",
     tested: ["Antidiarrhoeal", "Antispasmodic", "Antipyretic", "Antimicrobial"],
     text: "Its antispasmodic and antidiarrhoeal paper is one of his most cited, with about thirty citations." },
-  { id: "moringa", latin: "Moringa oleifera", common: "Drumstick tree", family: "Moringaceae", kind: "moringa", wash: "#d6ec8f", code: "MO · 2013",
+  { id: "moringa", photo: "https://inaturalist-open-data.s3.amazonaws.com/photos/389165077/large.jpeg", credit: "Photo: Robert Guralnick, iNaturalist (CC BY)", creditUrl: "https://www.inaturalist.org/observations/219845072", latin: "Moringa oleifera", common: "Drumstick tree", family: "Moringaceae", kind: "moringa", wash: "#d6ec8f", code: "MO · 2013",
     tested: ["Antibacterial"],
     text: "Fractions of the leaf extract against bacteria. It is his most cited paper." },
-  { id: "picralima", latin: "Picralima nitida", common: "Akuamma", family: "Apocynaceae", kind: "picralima", wash: "#f3b8c8", code: "PN · 2023",
+  { id: "picralima", photo: WM("9/96/Picralima_Nitida_-_03.jpg"), credit: "Photo: Hiobson (CC BY-SA 4.0)", creditUrl: "https://commons.wikimedia.org/wiki/File:Picralima_Nitida_-_03.jpg", latin: "Picralima nitida", common: "Akuamma", family: "Apocynaceae", kind: "picralima", wash: "#f3b8c8", code: "PN · 2023",
     tested: ["Hepatoprotective", "Antimalarial"],
     text: "Recent work: protecting the liver, and testing its leaves against drug-resistant malaria in animal models." },
 ];

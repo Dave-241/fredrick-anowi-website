@@ -2,15 +2,19 @@
   "name": "fredrick-anowi-website",
   "version": "0.1.0",
   "private": true,
-  "scripts": { "dev": "next dev", "build": "next build", "start": "next start" },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
   "dependencies": {
-    "@fontsource-variable/fraunces": "*",
-    "@fontsource-variable/caveat": "*",
+    "@fontsource-variable/special-gothic": "^5.3.0",
+    "@fontsource/instrument-serif": "^5.3.0",
     "lenis": "*",
-    "three": "*",
     "next": "^15.5.29",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "three": "*"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",

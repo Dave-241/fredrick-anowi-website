@@ -69,7 +69,9 @@ export default function Motion() {
       for (const p of pars) {
         const r = p.getBoundingClientRect();
         const c = (r.top + r.height / 2 - h / 2) / h;
-        p.style.setProperty("--par", `${(-c * Number(p.dataset.par) * 100).toFixed(1)}px`);
+        const v = -c * Number(p.dataset.par) * 100;
+        p.style.setProperty("--par", `${v.toFixed(1)}px`);
+        p.style.setProperty("--parn", v.toFixed(1));
       }
     };
     const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
