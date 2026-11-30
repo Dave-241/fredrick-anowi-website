@@ -146,7 +146,7 @@ export function StudentCards() {
   return (
     <div className="stc">
       {THESES.map((t, i) => (
-        <article key={t.title} className={`stc-card rv ${t.status === "Completed" ? "done" : "grow"}`} data-delay={String((i % 3) * 80)}>
+        <Link key={t.slug} href={`/mentoring/${t.slug}`} className={`stc-card rv ${t.status === "Completed" ? "done" : "grow"}`} data-delay={String((i % 3) * 80)}>
           <div className="stc-top">
             <span className={`pill ${t.status === "Completed" ? "done" : "grow"}`}><b />{t.status === "Completed" ? "Completed · published" : "In progress"}</span>
             <span className="stc-lv">{t.level}</span>
@@ -154,7 +154,8 @@ export function StudentCards() {
           <h3><i>{t.plant}</i></h3>
           <p className="stc-t">{t.title}</p>
           <p className="stc-who">{t.student} · {t.year}</p>
-        </article>
+          <span className="stc-go">Read about this thesis<i>→</i></span>
+        </Link>
       ))}
     </div>
   );

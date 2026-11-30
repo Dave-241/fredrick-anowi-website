@@ -154,14 +154,31 @@ export const CAREER = [
   { when: "1983 – 84", role: "Pharmacy intern", where: "General Hospital, Onitsha" },
 ];
 
+
+/* The About page history: degrees and jobs in one line, oldest first. */
+export const HISTORY = [
+  { y: "1983", kind: "Degree", t: "B.Pharm, University of Nigeria, Nsukka", d: "Qualifies as a pharmacist." },
+  { y: "1983", kind: "Work", t: "Pharmacy intern, General Hospital, Onitsha", d: "His first year on the job, 1983 – 84." },
+  { y: "1984", kind: "Work", t: "NYSC pharmacist, Isikwuator General Hospital", d: "National service, 1984 – 85." },
+  { y: "1987", kind: "Work", t: "Superintendent Pharmacist, Cromwell Pharm. & Chem. Co. Ltd.", d: "Nineteen years in industry, until 2006." },
+  { y: "2002", kind: "Degree", t: "M.Sc. Pharmacology (Toxicology), University of Port Harcourt", d: "Learns how to measure how safe a remedy is, not just how strong." },
+  { y: "2006", kind: "Work", t: "Madonna University, Elele", d: "Lecturer, then Senior Lecturer and Head of Pharmaceutics and Pharmaceutical Microbiology, 2006 – 08." },
+  { y: "2008", kind: "Work", t: "Nnamdi Azikiwe University", d: "Joins the Faculty of Pharmaceutical Sciences, Agulu. Lecturer II, Lecturer I, then Senior Lecturer." },
+  { y: "2013", kind: "Degree", t: "M.Pharm Phytopharmacology, Nnamdi Azikiwe University", d: "How medicines from plants act on the body." },
+  { y: "2018", kind: "Work", t: "Head of Department", d: "Leads Pharmacognosy & Traditional Medicine, 2018 – 21." },
+  { y: "2019", kind: "Degree", t: "Ph.D. Pharmacognosy & Traditional Medicine", d: "Thesis on the pharmacognosy and antimalarial activity of Baphia pubescens." },
+  { y: "2021", kind: "Work", t: "Sabbatical, University of Port Harcourt", d: "2021 – 22." },
+  { y: "Now", kind: "Work", t: "Professor of Pharmacognosy & Traditional Medicine", d: "Nnamdi Azikiwe University. Ph.D. supervisor since 2024." },
+];
+
 export const SERVICE = [
-  { role: "Faculty representative to Senate", where: "Nnamdi Azikiwe University", when: "2010 – 12", tone: "lemon" },
-  { role: "Chairman, accreditation planning committee", where: "Faculty of Pharmaceutical Sciences", when: "2009 – 10, 2012", tone: "sage" },
-  { role: "Chairman, induction planning committee", where: "Faculty of Pharmaceutical Sciences", when: "2012 – 14", tone: "sky" },
-  { role: "Departmental PG Coordinator", where: "Pharmacognosy & Traditional Medicine", when: "2019", tone: "blush" },
-  { role: "Staff adviser", where: "Pharmaceutical Association of Nigerian Students", when: "2010 – 14", tone: "lemon" },
-  { role: "Chief Examiner, Complementary & Alternative Medicine", where: "Nnamdi Azikiwe University", when: "2019 – 20", tone: "sage" },
-  { role: "Chairman, logistics, NAPA conference", where: "Nigerian Association of Pharmacists in Academia", when: "2010", tone: "sky" },
+  { group: "Senate", role: "Faculty representative to Senate", where: "Nnamdi Azikiwe University", when: "2010 – 12", tone: "lemon" },
+  { group: "Committees", role: "Chairman, accreditation planning committee", where: "Faculty of Pharmaceutical Sciences", when: "2009 – 10, 2012", tone: "sage" },
+  { group: "Committees", role: "Chairman, induction planning committee", where: "Faculty of Pharmaceutical Sciences", when: "2012 – 14", tone: "sky" },
+  { group: "Students", role: "Departmental PG Coordinator", where: "Pharmacognosy & Traditional Medicine", when: "2019", tone: "blush" },
+  { group: "Students", role: "Staff adviser", where: "Pharmaceutical Association of Nigerian Students", when: "2010 – 14", tone: "lemon" },
+  { group: "Examining", role: "Chief Examiner, Complementary & Alternative Medicine", where: "Nnamdi Azikiwe University", when: "2019 – 20", tone: "sage" },
+  { group: "Committees", role: "Chairman, logistics, NAPA conference", where: "Nigerian Association of Pharmacists in Academia", when: "2010", tone: "sky" },
 ];
 
 export const COMMUNITY = [
@@ -188,20 +205,30 @@ export const CONFERENCES = [
   { year: "2014", name: "International Conference on Pharmacognosy, Phytochemistry & Natural Products", place: "TETFund sponsored" },
 ];
 
-export const THESES = [
-  { status: "Ongoing", level: "Ph.D.", student: "Lawrence Uchenna Nwankwo", plant: "Euphorbia tirucalli", title: "Pharmacognostic standardisation, anti-BPH investigation and isolation of anti-BPH compounds of Euphorbia tirucalli stem extract", year: "2025" },
-  { status: "Ongoing", level: "Ph.D.", student: "Favour Ndu", plant: "Dacryodes edulis", title: "Pharmacognostic standardisation, anti-neurodegenerative investigation and isolation of bioactive compounds of Dacryodes edulis for Parkinson's disease", year: "2025" },
-  { status: "Ongoing", level: "Ph.D.", student: "Patience Onize Etuwoma", plant: "Irvingia wombolu", title: "Pharmacognostic standardisation, antioxidant investigations and isolation of bioactive constituents of the stem bark of Irvingia wombolu", year: "2025" },
-  { status: "Completed", level: "M.Pharm", student: "Kosisochukwu Okoye", plant: "Bryophyllum pinnatum", title: "Pharmacognostic profile and sedative / hypnotic properties of Bryophyllum pinnatum stem", year: "2024" },
-  { status: "Completed", level: "M.Pharm", student: "Mary O. Akinlade", plant: "Picralima nitida", title: "Pharmacognostic profiling and hepatoprotective activity of the methanol extract and fractions of Picralima nitida leaves", year: "2024" },
-  { status: "Completed", level: "M.Pharm", student: "Chikaodili Okoben", plant: "Irvingia gabonensis", title: "Effects of methanolic leaf extract and fractions of Irvingia gabonensis on haematological parameters in splenomegaly-induced rats", year: "2024" },
+export type Thesis = {
+  slug: string; status: "Ongoing" | "Completed"; level: string; student: string; plant: string; family: string; common: string;
+  title: string; year: string; steps: { t: string; d: string }[]; pub?: number;
+};
+export const THESES: Thesis[] = [
+  { slug: "euphorbia-tirucalli", status: "Ongoing", level: "Ph.D.", student: "Lawrence Uchenna Nwankwo", plant: "Euphorbia tirucalli", family: "Euphorbiaceae", common: "Pencil cactus", title: "Pharmacognostic standardisation, anti-BPH investigation and isolation of anti-BPH compounds of Euphorbia tirucalli stem extract", year: "2025",
+    steps: [{ t: "Standardise", d: "Set the identity and quality standards for the stem and its extract." }, { t: "Test", d: "Check the extract against benign prostatic hyperplasia (BPH), an enlarged prostate." }, { t: "Isolate", d: "Find and isolate the compounds responsible for the effect." }] },
+  { slug: "dacryodes-edulis", status: "Ongoing", level: "Ph.D.", student: "Favour Ndu", plant: "Dacryodes edulis", family: "Burseraceae", common: "African pear (ube)", title: "Pharmacognostic standardisation, anti-neurodegenerative investigation and isolation of bioactive compounds of Dacryodes edulis for Parkinson's disease", year: "2025",
+    steps: [{ t: "Standardise", d: "Set the identity and quality standards for the plant material." }, { t: "Test", d: "Look for protection against nerve-cell damage, with Parkinson's disease in view." }, { t: "Isolate", d: "Isolate the bioactive compounds behind the activity." }] },
+  { slug: "irvingia-wombolu", status: "Ongoing", level: "Ph.D.", student: "Patience Onize Etuwoma", plant: "Irvingia wombolu", family: "Irvingiaceae", common: "Bush mango", title: "Pharmacognostic standardisation, antioxidant investigations and isolation of bioactive constituents of the stem bark of Irvingia wombolu", year: "2025",
+    steps: [{ t: "Standardise", d: "Set the identity and quality standards for the stem bark." }, { t: "Test", d: "Measure its antioxidant activity." }, { t: "Isolate", d: "Isolate the bioactive constituents of the bark." }] },
+  { slug: "bryophyllum-pinnatum", status: "Completed", level: "M.Pharm", student: "Kosisochukwu Okoye", plant: "Bryophyllum pinnatum", family: "Crassulaceae", common: "Resurrection plant (oda opue)", title: "Pharmacognostic profile and sedative / hypnotic properties of Bryophyllum pinnatum stem", year: "2024", pub: 9,
+    steps: [{ t: "Profile", d: "A full pharmacognostic profile of the stem." }, { t: "Test", d: "Sedative and sleep-inducing (hypnotic) effects of the extract and its fractions." }, { t: "Publish", d: "Published with Prof. Anowi in 2023." }] },
+  { slug: "picralima-nitida", status: "Completed", level: "M.Pharm", student: "Mary O. Akinlade", plant: "Picralima nitida", family: "Apocynaceae", common: "Akuamma", title: "Pharmacognostic profiling and hepatoprotective activity of the methanol extract and fractions of Picralima nitida leaves", year: "2024", pub: 8,
+    steps: [{ t: "Profile", d: "A full pharmacognostic profile of the leaves." }, { t: "Test", d: "Whether the extract and its fractions protect the liver." }, { t: "Publish", d: "Published with Prof. Anowi in 2023." }] },
+  { slug: "irvingia-gabonensis", status: "Completed", level: "M.Pharm", student: "Chikaodili Okoben", plant: "Irvingia gabonensis", family: "Irvingiaceae", common: "African mango (ogbono)", title: "Effects of methanolic leaf extract and fractions of Irvingia gabonensis on haematological parameters in splenomegaly-induced rats", year: "2024", pub: 1,
+    steps: [{ t: "Extract", d: "A methanol extract of the leaves, split into fractions." }, { t: "Test", d: "Effects on the blood in rats with an enlarged spleen." }, { t: "Publish", d: "Published with Prof. Anowi in 2024." }] },
 ];
 
 export const EXAMINING = [
-  "Chief Examiner, Complementary and Alternative Medicine (2019 – 20)",
-  "Internal / external examiner for postgraduate defences (2016 – 21)",
-  "Postgraduate supervisor, School of Postgraduate Studies (since 2019); PhD supervisor (since 2024)",
-  "Reviewer of laboratory manuals and practicals (2017)",
+  { when: "2019 – 20", t: "Chief Examiner", d: "Complementary and Alternative Medicine, Nnamdi Azikiwe University.", icon: "paper" },
+  { when: "2016 – 21", t: "Internal and external examiner", d: "Postgraduate thesis defences.", icon: "flask" },
+  { when: "Since 2019", t: "Postgraduate supervisor", d: "School of Postgraduate Studies. Ph.D. supervisor since 2024.", icon: "leaf" },
+  { when: "2017", t: "Reviewer", d: "Laboratory manuals and practicals.", icon: "mortar" },
 ];
 
 export const CONTACT_TOPICS = [
@@ -214,6 +241,8 @@ export const CONTACT_TOPICS = [
 ];
 
 /* ---------- helpers ---------- */
+export const thesisWash = (i: number) => ["#a9e6b0", "#9fdcf0", "#f3b8c8", "#ffe27a", "#f6c59b", "#d6ec8f"][i % 6];
+export const pubByN = (n?: number) => PUBS.find((p) => p.n === n);
 export const areaOf = (p: Pub) => AREAS.find((a) => a.id === p.area);
 export function citation(p: Pub) {
   return `${p.authors.replace(/\s+/g, " ").trim()} (${p.year}). ${p.title}. ${p.journal}.${p.doi ? ` https://doi.org/${p.doi}` : ""}`;

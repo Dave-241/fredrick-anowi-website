@@ -54,6 +54,7 @@ export default function Motion() {
     // scroll-linked: word fill + parallax
     const fills = [...document.querySelectorAll<HTMLElement>("[data-fill]")];
     const pars = [...document.querySelectorAll<HTMLElement>("[data-par]")];
+    const steps = [...document.querySelectorAll<HTMLElement>("[data-steps]")];
     let ticking = false;
     const update = () => {
       ticking = false;
@@ -65,6 +66,17 @@ export default function Motion() {
         const words = f.querySelectorAll<HTMLElement>(".w");
         const lit = Math.round(k * words.length);
         words.forEach((w, i) => w.classList.toggle("on", i < lit));
+      }
+      // timelines: --p is how far the line has drawn, .on marks passed items, data-cur the current one
+      for (const s of steps) {
+        const r = s.getBoundingClientRect(), mid = h * 0.55;
+        s.style.setProperty("--p", Math.min(1, Math.max(0, (mid - r.top) / r.height)).toFixed(3));
+        const items = s.querySelectorAll<HTMLElement>("[data-step]");
+        let cur = items[0]?.dataset.step || "", kind = items[0]?.dataset.kind || "";
+        items.forEach((it) => { const on = it.getBoundingClientRect().top < mid; it.classList.toggle("on", on); if (on) { cur = it.dataset.step || ""; kind = it.dataset.kind || ""; } });
+        s.dataset.cur = cur; s.dataset.kind = kind;
+        s.querySelectorAll<HTMLElement>("[data-cur-out]").forEach((o) => { if (o.textContent !== cur) { o.textContent = cur; o.classList.remove("tick"); void o.offsetWidth; o.classList.add("tick"); } });
+        s.querySelectorAll<HTMLElement>("[data-kind-out]").forEach((o) => { o.textContent = kind; });
       }
       for (const p of pars) {
         const r = p.getBoundingClientRect();

@@ -9,6 +9,11 @@ export const metadata: Metadata = { title: "Research", description: "Medicinal p
 export default function Research() {
   const plants = Object.entries(PUBS.reduce<Record<string, number>>((a, p) => { if (p.plant) a[p.plant] = (a[p.plant] || 0) + 1; return a; }, {})).sort((a, b) => b[1] - a[1]);
   const icons = ["leaf", "mortar", "flask", "paper", "leaf"];
+  const top = plants.filter(([, n]) => n >= 2);
+  const yc = PUBS.reduce<Record<number, number>>((a, p) => { a[p.year] = (a[p.year] || 0) + 1; return a; }, {});
+  const lastY = Math.max(...PUBS.map((p) => p.year));
+  const years = Array.from({ length: lastY - 2010 + 1 }, (_, i) => [2010 + i, yc[2010 + i] || 0] as [number, number]);
+  const maxY = Math.max(...years.map(([, n]) => n));
   return (
     <>
       <section className="ph">
@@ -32,6 +37,39 @@ export default function Research() {
             );
           })}
         </div>
+      </section>
+
+      <section className="sec wrap rmx-sec">
+        <div className="sec-h"><p className="label rv">The map of his work</p><h2 className="h2 rv">Which plant, <em>tested for what.</em></h2><p className="lead rv">Every plant he has written about more than once, against the six questions. Tap a square to read those papers.</p></div>
+        <div className="rmx-scroll rv">
+          <table className="rmx">
+            <thead><tr><th />{AREAS.map((a) => <th key={a.id} scope="col"><span>{a.label}</span></th>)}<th scope="col"><span>Papers</span></th></tr></thead>
+            <tbody>
+              {top.map(([plant, n]) => (
+                <tr key={plant}>
+                  <th scope="row"><Link href={`/publications?plant=${encodeURIComponent(plant)}`}><i>{plant}</i></Link></th>
+                  {AREAS.map((a) => {
+                    const c = PUBS.filter((p) => p.plant === plant && p.area === a.id).length;
+                    return <td key={a.id}>{c > 0 ? <Link href={`/publications?plant=${encodeURIComponent(plant)}&area=${a.id}`} className={`rmx-dot a-${a.id}`} style={{ ["--s" as any]: Math.min(1, 0.45 + c * 0.18) }} aria-label={`${c} ${a.label} papers on ${plant}`}><b>{c}</b></Link> : <span className="rmx-empty" />}</td>;
+                  })}
+                  <td className="rmx-n">{n}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="sec wrap" style={{ paddingTop: 0 }}>
+        <div className="sec-h"><p className="label rv">Papers by year</p><h2 className="h2 rv">His papers, <em>year by year.</em></h2></div>
+        <div className="yrs rv" style={{ gridTemplateColumns: `repeat(${years.length}, 1fr)` }}>
+          {years.map(([y, n]) => (
+            <Link key={y} href={`/publications?year=${y}`} className="yr" style={{ ["--h" as any]: n / maxY }} aria-label={`${n} papers in ${y}`}>
+              <b>{n || ""}</b><i /><span>{String(y).slice(2)}</span>
+            </Link>
+          ))}
+        </div>
+        <p className="yrs-note muted rv">Each bar is one year, {years[0][0]} to {lastY}. Tap a bar to see that year&apos;s papers.</p>
       </section>
 
       <section className="sec band sky">

@@ -2,6 +2,9 @@
    Each specimen `kind` gets its own leaf arrangement, flowers and fruit. */
 import React from "react";
 
+/** Round every number in an SVG attribute, so server and browser maths agree (no hydration warning). */
+const rd = (s: string) => s.replace(/-?\d*\.\d+(?:e-?\d+)?/g, (m) => String(Math.round(+m * 100) / 100));
+
 type Kind = "nauclea" | "baphia" | "garcinia" | "buchholzia" | "moringa" | "picralima" | "sprig";
 
 function rng(seed: number) {
@@ -26,12 +29,12 @@ function Leaf({ x, y, a, L, W, shape = "elliptic", veins = 7, k }: { x: number; 
     vs.push(`M${x0},0 Q${x0 + L * 0.06},${w * 0.55} ${x1},${w}`);
   }
   return (
-    <g transform={`translate(${x} ${y}) rotate(${deg(a)})`}>
-      <path className="bt-fill" d={`${up} ${lo}Z`} />
-      <path d={lower} fill="url(#bt-hatch)" opacity={0.55} />
-      <path className="bt-ink" d={`${up} ${lo}`} pathLength={1} />
-      <path className="bt-ink thin" d={`M${-L * 0.08},0 L${tip * 0.97},0`} pathLength={1} />
-      <path className="bt-ink hair" d={vs.join(" ")} />
+    <g transform={rd(`translate(${x} ${y}) rotate(${deg(a)})`)}>
+      <path className="bt-fill" d={rd(`${up} ${lo}Z`)} />
+      <path d={rd(lower)} fill="url(#bt-hatch)" opacity={0.55} />
+      <path className="bt-ink" d={rd(`${up} ${lo}`)} pathLength={1} />
+      <path className="bt-ink thin" d={rd(`M${-L * 0.08},0 L${tip * 0.97},0`)} pathLength={1} />
+      <path className="bt-ink hair" d={rd(vs.join(" "))} />
       <title>{k}</title>
     </g>
   );
@@ -39,43 +42,44 @@ function Leaf({ x, y, a, L, W, shape = "elliptic", veins = 7, k }: { x: number; 
 
 function Fruit({ x, y, rx, ry, a = 0, seeds = false }: { x: number; y: number; rx: number; ry: number; a?: number; seeds?: boolean }) {
   return (
-    <g transform={`translate(${x} ${y}) rotate(${a})`}>
+    <g transform={rd(`translate(${x} ${y}) rotate(${a})`)}>
       <ellipse className="bt-fruit" rx={rx} ry={ry} />
       <ellipse rx={rx} ry={ry} fill="url(#bt-dots)" opacity={0.7} />
-      <path className="bt-ink" d={`M${-rx},0 A${rx},${ry} 0 1,0 ${rx},0 A${rx},${ry} 0 1,0 ${-rx},0`} pathLength={1} />
-      <path className="bt-ink hair" d={`M${-rx * 0.55},${-ry * 0.45} Q${-rx * 0.2},${-ry * 0.8} ${rx * 0.2},${-ry * 0.7}`} />
+      <path className="bt-ink" d={rd(`M${-rx},0 A${rx},${ry} 0 1,0 ${rx},0 A${rx},${ry} 0 1,0 ${-rx},0`)} pathLength={1} />
+      <path className="bt-ink hair" d={rd(`M${-rx * 0.55},${-ry * 0.45} Q${-rx * 0.2},${-ry * 0.8} ${rx * 0.2},${-ry * 0.7}`)} />
       {seeds && <ellipse className="bt-ink hair" rx={rx * 0.45} ry={ry * 0.35} cx={rx * 0.1} cy={ry * 0.15} />}
     </g>
   );
 }
 
 /** Spherical pin-cushion flower head of Nauclea. */
-function PinHead({ x, y, r, n = 46, R }: { x: number; y: number; r: number; n?: number; R: () => number }) {
+function PinHead({ x, y, r, n = 46 }: { x: number; y: number; r: number; n?: number; R?: () => number }) {
+  const R = rng(Math.round(Math.abs(x) * 31 + Math.abs(y) * 17 + n) + 1); // own seed from its position: same on server and browser
   const pins: string[] = []; const dots: React.ReactNode[] = [];
   for (let i = 0; i < n; i++) {
     const a = (i / n) * Math.PI * 2 + R() * 0.1;
     const l = r * (1.25 + R() * 0.25);
     const x1 = Math.cos(a) * r * 0.85, y1 = Math.sin(a) * r * 0.85, x2 = Math.cos(a) * l, y2 = Math.sin(a) * l;
     pins.push(`M${x1},${y1} L${x2},${y2}`);
-    dots.push(<circle key={i} cx={x2} cy={y2} r={1.8} className="bt-dot" />);
+    dots.push(<circle key={i} cx={Math.round(x2 * 100) / 100} cy={Math.round(y2 * 100) / 100} r={1.8} className="bt-dot" />);
   }
   return (
-    <g transform={`translate(${x} ${y})`}>
+    <g transform={rd(`translate(${x} ${y})`)}>
       <circle r={r} className="bt-fruit" />
       <circle r={r} fill="url(#bt-dots)" />
-      <path className="bt-ink hair" d={pins.join(" ")} />
+      <path className="bt-ink hair" d={rd(pins.join(" "))} />
       {dots}
       <circle r={r} className="bt-ink" pathLength={1} />
     </g>
   );
 }
 
-function Flower({ x, y, s = 1, petals = 5, R }: { x: number; y: number; s?: number; petals?: number; R: () => number }) {
-  const rot = R() * 360;
+function Flower({ x, y, s = 1, petals = 5 }: { x: number; y: number; s?: number; petals?: number; R?: () => number }) {
+  const rot = rng(Math.round(Math.abs(x) * 31 + Math.abs(y) * 17) + 1)() * 360;
   return (
-    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+    <g transform={rd(`translate(${x} ${y}) rotate(${rot}) scale(${s})`)}>
       {Array.from({ length: petals }, (_, i) => (
-        <ellipse key={i} className="bt-petal" cx={0} cy={-6} rx={3.6} ry={6.5} transform={`rotate(${(i * 360) / petals})`} />
+        <ellipse key={i} className="bt-petal" cx={0} cy={-6} rx={3.6} ry={6.5} transform={rd(`rotate(${(i * 360) / petals})`)} />
       ))}
       <circle r={2.4} className="bt-dot" />
     </g>
@@ -119,7 +123,7 @@ export default function Botanical({ kind, seed = 7, wash = "#d6ec8f", className 
     });
     const top = bez(stem, 1);
     if (kind === "nauclea") {
-      parts.push(<PinHead key="ph" x={top.x} y={top.y - 18} r={34} R={R} />);
+      parts.push(<PinHead key="ph" x={top.x} y={top.y - 18} r={34} R={rng(Math.floor(R() * 1e9) + 1)} />);
       stems.push(`M${bez(stem, 0.52).x},${bez(stem, 0.52).y} Q300,300 318,250`);
       parts.push(<Fruit key="nf" x={318} y={236} rx={26} ry={24} />);
     }
@@ -134,7 +138,7 @@ export default function Botanical({ kind, seed = 7, wash = "#d6ec8f", className 
       stems.push(`M${p.x},${p.y} Q250,120 262,150`, `M${p.x},${p.y} Q170,110 160,150`);
       parts.push(<Fruit key="p1" x={268} y={196} rx={30} ry={48} a={-14} />);
       parts.push(<Fruit key="p2" x={154} y={196} rx={28} ry={45} a={16} />);
-      for (let i = 0; i < 5; i++) parts.push(<Flower key={`pf${i}`} x={205 + (R() - 0.5) * 50} y={62 + R() * 20} s={1.1} R={R} />);
+      for (let i = 0; i < 5; i++) parts.push(<Flower key={`pf${i}`} x={205 + (R() - 0.5) * 50} y={62 + R() * 20} s={1.1} R={rng(Math.floor(R() * 1e9) + 1)} />);
     }
   }
 
@@ -145,10 +149,10 @@ export default function Botanical({ kind, seed = 7, wash = "#d6ec8f", className 
       const L = kind === "baphia" ? 108 - i * 6 : 150 - i * 12, W = kind === "baphia" ? 26 - i : 30 - i * 2;
       const lf = leafAt(t, side, L, W, kind === "baphia" ? "acuminate" : "oblong", 0.8, kind === "baphia" ? 7 : 9);
       if (kind === "baphia" && i % 2 === 0) {
-        for (let f = 0; f < 3; f++) parts.push(<Flower key={`bf${i}${f}`} x={lf.x - side * (8 + f * 7)} y={lf.y - 10 - f * 9} s={1 + R() * 0.3} R={R} />);
+        for (let f = 0; f < 3; f++) parts.push(<Flower key={`bf${i}${f}`} x={lf.x - side * (8 + f * 7)} y={lf.y - 10 - f * 9} s={1 + R() * 0.3} R={rng(Math.floor(R() * 1e9) + 1)} />);
       }
     });
-    if (kind === "baphia") for (let f = 0; f < 6; f++) parts.push(<Flower key={`bt${f}`} x={212 + (R() - 0.5) * 40} y={60 + R() * 30} s={1.2} R={R} />);
+    if (kind === "baphia") for (let f = 0; f < 6; f++) parts.push(<Flower key={`bt${f}`} x={212 + (R() - 0.5) * 40} y={60 + R() * 30} s={1.2} R={rng(Math.floor(R() * 1e9) + 1)} />);
     if (kind === "buchholzia") {
       const p = bez(stem, 0.94);
       [[-40, 40], [0, 58], [38, 36]].forEach(([dx, dy], i) => {
@@ -179,9 +183,9 @@ export default function Botanical({ kind, seed = 7, wash = "#d6ec8f", className 
       const p = bez(stem, 0.84);
       [[-70, 10], [-40, 0]].forEach(([dx], i) => {
         const d = `M${p.x},${p.y} C${p.x + dx * 0.4},${p.y + 40} ${p.x + dx},${p.y + 120} ${p.x + dx - 10},${p.y + 260 - i * 30}`;
-        parts.push(<g key={`pod${i}`}><path className="bt-pod" d={d} /><path className="bt-ink" d={d} pathLength={1} /></g>);
+        parts.push(<g key={`pod${i}`}><path className="bt-pod" d={rd(d)} /><path className="bt-ink" d={rd(d)} pathLength={1} /></g>);
       });
-      for (let f = 0; f < 5; f++) parts.push(<Flower key={`mf${f}`} x={230 + (R() - 0.5) * 40} y={66 + R() * 24} s={1} R={R} />);
+      for (let f = 0; f < 5; f++) parts.push(<Flower key={`mf${f}`} x={230 + (R() - 0.5) * 40} y={66 + R() * 24} s={1} R={rng(Math.floor(R() * 1e9) + 1)} />);
     }
   }
 
@@ -213,9 +217,9 @@ export default function Botanical({ kind, seed = 7, wash = "#d6ec8f", className 
         <ellipse cx="210" cy="280" rx="170" ry="220" fill={wash} filter={`url(#bt-wash-${id})`} className="bt-wash" />
       </g>
       <g className="bt-draw">
-        <path className="bt-ink hair" d={roots.join(" ")} />
+        <path className="bt-ink hair" d={rd(roots.join(" "))} />
         <path className="bt-ink hair" d="M120,506 L300,506 M150,512 L262,512" opacity={0.5} />
-        <path className="bt-stem" d={stems.join(" ")} pathLength={1} />
+        <path className="bt-stem" d={rd(stems.join(" "))} pathLength={1} />
         {parts}
       </g>
     </svg>
