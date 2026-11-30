@@ -6,6 +6,7 @@ import { NAV, PERSON } from "@/lib/content";
 import Logo, { Seal } from "./Logo";
 import Botanical from "./Botanical";
 import Landscape from "./Landscape";
+import { Arrow, ArrowSvg } from "./Bits";
 
 export function TopBar() {
   const path = usePathname();
@@ -57,7 +58,7 @@ export function TopBar() {
           ))}
         </div>
         <div className="nav-right">
-          <a className="nav-cta" href={`mailto:${PERSON.email}`}><span>Write to him</span><i>→</i></a>
+          <a className="nav-cta" href={`mailto:${PERSON.email}`}><span>Write to him</span><Arrow /></a>
           <button className={`burger${open ? " x" : ""}`} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
             <span /><span />
           </button>
@@ -74,9 +75,9 @@ export function TopBar() {
         <div className="menu-foot">
           <a href={`mailto:${PERSON.email}`}>{PERSON.email}</a>
           <div className="menu-pills">
-            <a href={PERSON.scholar} target="_blank" rel="noreferrer">Google Scholar ↗</a>
-            <a href={PERSON.orcid} target="_blank" rel="noreferrer">ORCID ↗</a>
-            <a href={PERSON.scopus} target="_blank" rel="noreferrer">Scopus ↗</a>
+            <a href={PERSON.scholar} target="_blank" rel="noreferrer">Google Scholar <ArrowSvg d="up-right" /></a>
+            <a href={PERSON.orcid} target="_blank" rel="noreferrer">ORCID <ArrowSvg d="up-right" /></a>
+            <a href={PERSON.scopus} target="_blank" rel="noreferrer">Scopus <ArrowSvg d="up-right" /></a>
           </div>
         </div>
       </div>
@@ -91,7 +92,7 @@ export function Footer() {
       <div className="foot-card">
         <div className="foot-cta">
           <p className="foot-big">A plant you want tested,<br />a thesis to supervise,<br /><em>a question about either?</em></p>
-          <a className="btn big foot-send" href={`mailto:${PERSON.email}`}><span>Send him an email</span><i>↗</i></a>
+          <a className="btn big foot-send" href={`mailto:${PERSON.email}`}><span>Send him an email</span><Arrow d="up-right" /></a>
         </div>
         <div className="foot-grid">
           <div className="foot-id">
@@ -105,11 +106,11 @@ export function Footer() {
           <div>
             <div className="label">Find his work</div>
             <ul>
-              <li><a href={PERSON.scholar} target="_blank" rel="noreferrer">Google Scholar ↗</a></li>
-              <li><a href={PERSON.orcid} target="_blank" rel="noreferrer">ORCID ↗</a></li>
-              <li><a href={PERSON.scopus} target="_blank" rel="noreferrer">Scopus ↗</a></li>
-              <li><a href={PERSON.unizik} target="_blank" rel="noreferrer">UNIZIK profile ↗</a></li>
-              <li><a href={PERSON.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a></li>
+              <li><a href={PERSON.scholar} target="_blank" rel="noreferrer">Google Scholar <ArrowSvg d="up-right" /></a></li>
+              <li><a href={PERSON.orcid} target="_blank" rel="noreferrer">ORCID <ArrowSvg d="up-right" /></a></li>
+              <li><a href={PERSON.scopus} target="_blank" rel="noreferrer">Scopus <ArrowSvg d="up-right" /></a></li>
+              <li><a href={PERSON.unizik} target="_blank" rel="noreferrer">UNIZIK profile <ArrowSvg d="up-right" /></a></li>
+              <li><a href={PERSON.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowSvg d="up-right" /></a></li>
             </ul>
           </div>
           <div>
@@ -124,7 +125,7 @@ export function Footer() {
         <div className="foot-giant" aria-hidden>Anowi</div>
         <div className="foot-base">
           <span>© {new Date().getFullYear()} {PERSON.full}</span>
-          <button className="totop" onClick={() => { const l = (window as any).__lenis; l ? l.scrollTo(0) : scrollTo({ top: 0, behavior: "smooth" }); }}>Back to top ↑</button>
+          <button className="totop" onClick={() => { const l = (window as any).__lenis; l ? l.scrollTo(0) : scrollTo({ top: 0, behavior: "smooth" }); }}>Back to top <ArrowSvg d="up" /></button>
         </div>
       </div>
     </footer>

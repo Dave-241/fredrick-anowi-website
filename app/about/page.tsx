@@ -6,6 +6,32 @@ export const metadata: Metadata = { title: "About", description: `About ${PERSON
 
 const YEAR = 2026;
 
+/* One drawing per society: a mortar and pestle for the pharmacists, a leaf for pharmacognosy,
+   a mortarboard for pharmacists in academia, a university front for the UNN alumni. */
+function SOCIETY_ICON(name: string) {
+  if (/pharmacognosy/i.test(name)) return (<>
+    <circle cx="30" cy="30" r="27" className="ring" />
+    <path d="M17,43 C17,25 29,15 45,15 C45,33 35,43 17,43 Z" className="fill" />
+    <path d="M17,43 C26,34 34,26 42,18 M24,36 L23,29 M29,31 L28,23 M34,26 L33,20 M25,35 L32,35 M30,30 L37,29" />
+  </>);
+  if (/academia/i.test(name)) return (<>
+    <circle cx="30" cy="30" r="27" className="ring" />
+    <path d="M10,26 L30,17 L50,26 L30,35 Z" className="fill" />
+    <path d="M19,30 L19,39 C19,43 41,43 41,39 L41,30 M50,26 L50,37 M48,40 L52,40" />
+  </>);
+  if (/alumni|UNN/i.test(name)) return (<>
+    <circle cx="30" cy="30" r="27" className="ring" />
+    <path d="M14,24 L30,14 L46,24 Z" className="fill" />
+    <path d="M14,24 L46,24 M18,27 L18,40 M25,27 L25,40 M35,27 L35,40 M42,27 L42,40 M13,44 L47,44 M15,41 L45,41" />
+  </>);
+  return (<>
+    <circle cx="30" cy="30" r="27" className="ring" />
+    <path d="M13,29 L47,29 C47,39 40,45 30,45 C20,45 13,39 13,29 Z" className="fill" />
+    <path d="M34,30 L45,12 C46,10 49,11 48,13 L38,31 M18,35 L42,35" />
+    <path d="M26,20 L26,24 M24,22 L28,22" />
+  </>);
+}
+
 export default function About() {
   const senate = SERVICE.find((s) => s.group === "Senate")!;
   const rest = SERVICE.filter((s) => s.group !== "Senate");
@@ -121,7 +147,7 @@ export default function About() {
             const [name, note] = m.split(" (");
             return (
               <div key={m} className="mem-c rv" data-delay={String(i * 70)}>
-                <svg viewBox="0 0 60 60" aria-hidden><circle cx="30" cy="30" r="26" /><circle cx="30" cy="30" r="20" strokeDasharray="2 3" /><path d="M20,31 L27,38 L41,23" /></svg>
+                <svg viewBox="0 0 60 60" aria-hidden>{SOCIETY_ICON(name)}</svg>
                 <h3>{name}</h3>
                 {note && <p>{note.replace(")", "")}</p>}
               </div>
@@ -132,11 +158,11 @@ export default function About() {
 
       <section className="sec band sage conf-sec">
         <div className="wrap">
-          <div className="sec-top"><div className="sec-h" style={{ margin: 0 }}><p className="label rv">Conferences</p><h2 className="h2 rv">Where he has <em>presented and learned.</em></h2></div><p className="label rv conf-hint">Swipe →</p></div>
+          <div className="sec-top"><div className="sec-h" style={{ margin: 0 }}><p className="label rv">Conferences</p><h2 className="h2 rv">Where he has <em>presented and learned.</em></h2></div></div>
         </div>
-        <div className="conf-track">
+        <div className="conf-track" data-steps>
           {[...CONFERENCES].reverse().map((c, i) => (
-            <div key={c.name} className="conf-c rv" data-delay={String(i * 70)}>
+            <div key={c.name} className="conf-c rv" data-delay={String(i * 70)} data-step={c.year}>
               <span className="conf-y">{c.year}</span>
               <span className="conf-dot" aria-hidden />
               <div className="conf-card"><h3>{c.name}</h3><p>{c.place}</p></div>

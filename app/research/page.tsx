@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AREAS, METHOD, PUBS, SPECIMENS, papersFor } from "@/lib/content";
 import Botanical from "@/components/Botanical";
-import { Doodle } from "@/components/Bits";
+import PlantList from "@/components/PlantList";
+import { ArrowSvg, Doodle } from "@/components/Bits";
 
 export const metadata: Metadata = { title: "Research", description: "Medicinal plants used in Nigerian traditional medicine, tested in the laboratory against microbes, malaria, fever, pain and more." };
 
@@ -23,14 +24,14 @@ export default function Research() {
         <p className="lead rv" data-delay="120">Pharmacognosy is the study of medicines that come from plants and other natural sources. His work takes the plants Nigerian healers already use and tests them properly: what is in them, what they do and whether they are safe.</p>
       </section>
 
-      <section className="sec wrap">
+      <section className="sec wrap r-areas">
         <div className="sec-h"><p className="label rv">What he tests for</p><h2 className="h2 rv">Six kinds <em>of question.</em></h2></div>
         <div className="areas">
           {AREAS.map((a, i) => {
             const n = PUBS.filter((p) => p.area === a.id).length;
             return (
               <Link key={a.id} href={`/publications?area=${a.id}`} className="area rv" data-delay={String((i % 3) * 70)}>
-                <span className="go" aria-hidden>→</span>
+                <span className="go" aria-hidden><ArrowSvg /></span>
                 <b>{n}</b>
                 <div><h3>{a.label}</h3><p>{a.text}</p></div>
               </Link>
@@ -40,7 +41,7 @@ export default function Research() {
       </section>
 
       <section className="sec wrap rmx-sec">
-        <div className="sec-h"><p className="label rv">The map of his work</p><h2 className="h2 rv">Which plant, <em>tested for what.</em></h2><p className="lead rv">Every plant he has written about more than once, against the six questions. Tap a square to read those papers.</p></div>
+        <div className="sec-h"><p className="label rv">The map of his work</p><h2 className="h2 rv">Which plant, <em>tested for what.</em></h2><p className="lead rv">Every plant he has written about more than once, against the six questions. Tap one to read those papers.</p></div>
         <div className="rmx-scroll rv">
           <table className="rmx">
             <thead><tr><th />{AREAS.map((a) => <th key={a.id} scope="col"><span>{a.label}</span></th>)}<th scope="col"><span>Papers</span></th></tr></thead>
@@ -57,6 +58,19 @@ export default function Research() {
               ))}
             </tbody>
           </table>
+        </div>
+        <div className="rmx-m">
+          {top.map(([plant, n]) => (
+            <Link key={plant} href={`/publications?plant=${encodeURIComponent(plant)}`} className="rmx-card rv">
+              <div className="rmx-card-h"><h3><i>{plant}</i></h3><span><b>{n}</b> papers</span></div>
+              <div className="rmx-chips">
+                {AREAS.map((a) => {
+                  const c = PUBS.filter((p) => p.plant === plant && p.area === a.id).length;
+                  return c ? <span key={a.id} className={`rmx-chip a-${a.id}`}><b>{c}</b>{a.label}</span> : null;
+                })}
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
 
@@ -94,9 +108,7 @@ export default function Research() {
           ))}
         </div>
         <p className="label rv" style={{ margin: "60px 0 16px" }}>Every plant in his papers</p>
-        <div className="plants-list rv">
-          {plants.map(([p, n]) => <Link key={p} href={`/publications?plant=${encodeURIComponent(p)}`}>{p}<span>{n}</span></Link>)}
-        </div>
+        <div className="rv"><PlantList plants={plants} /></div>
       </section>
     </>
   );

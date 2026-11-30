@@ -52,4 +52,15 @@ export function LooseLeaf({ hue = "#a9e6b0" }: { hue?: string }) {
   );
 }
 
-export function Arrow() { return <i aria-hidden>→</i>; }
+/** Drawn arrows. Text arrows (→ ↗) turn into emoji on iPhones, so every arrow on the site is this SVG. */
+type Dir = "right" | "up-right" | "left" | "down" | "up";
+const ROT: Record<Dir, number> = { right: 0, "up-right": -45, left: 180, down: 90, up: -90 };
+export function ArrowSvg({ d = "right", className = "" }: { d?: Dir; className?: string }) {
+  return (
+    <svg className={`ar-svg ${className}`} viewBox="0 0 24 24" aria-hidden focusable="false" style={{ transform: `rotate(${ROT[d]}deg)` }}>
+      <path d="M4.5 12h14.5M13.5 6.5 19 12l-5.5 5.5" />
+    </svg>
+  );
+}
+/** An arrow in its round badge (the <i> inside buttons and cards). */
+export function Arrow({ d = "right" }: { d?: Dir }) { return <i aria-hidden className="ico-ar"><ArrowSvg d={d} /></i>; }

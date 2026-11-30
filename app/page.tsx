@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { METRICS, PHOTOS, STATEMENT, STORY, topCited } from "@/lib/content";
-import { FillText } from "@/components/Bits";
+import { Arrow, FillText } from "@/components/Bits";
 import { Coords, Hero, SpecimenGrid, StudentCards, Trail } from "@/components/HomeParts";
 import FlyingPapers from "@/components/FlyingPapers";
 
@@ -68,7 +68,7 @@ export default function Home() {
               <p className="label rv">Most cited</p>
               <h2 className="h2 rv">The papers other<br /><em>scientists cite most.</em></h2>
             </div>
-            <Link href="/publications" className="btn rv"><span>All {METRICS.papers} papers</span><i>→</i></Link>
+            <Link href="/publications" className="btn rv"><span>All {METRICS.papers} papers</span><Arrow /></Link>
           </div>
           <div className="qcards">
             {cited.map((p, i) => (
@@ -88,7 +88,7 @@ export default function Home() {
             <p className="label rv">His students</p>
             <h2 className="h2 rv">One student,<br /><em>one plant.</em></h2>
             <p className="lead rv">Every thesis he supervises takes a single medicinal plant from the field to the bench: identify it, standardise it, test what it does and, at doctoral level, isolate the compounds behind it.</p>
-            <Link href="/mentoring" className="btn rv"><span>Meet his students</span><i>→</i></Link>
+            <Link href="/mentoring" className="btn rv"><span>Meet his students</span><Arrow /></Link>
           </div>
           <figure className="st-photo rv" data-delay="120">
             <img src={PHOTOS.flasks} alt="Plant cuttings growing in laboratory flasks" loading="lazy" />

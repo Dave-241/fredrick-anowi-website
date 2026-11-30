@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { AREAS, PUBS } from "@/lib/content";
 import { Authors } from "./PaperSheet";
+import { Arrow } from "./Bits";
 
 const YEARS = (() => {
   const c = PUBS.reduce<Record<number, number>>((a, p) => { a[p.year] = (a[p.year] || 0) + 1; return a; }, {});
@@ -56,7 +57,7 @@ export default function PubBrowser() {
     <div className="pb">
       <aside className={`pb-side${open ? " open" : ""}`} aria-label="Filter papers">
         <div className="pb-side-in">
-          <div className="pb-side-top"><span className="label">Filter papers</span><button className="pb-x" onClick={() => setOpen(false)} aria-label="Close filters">×</button></div>
+          <div className="pb-side-top"><span className="label">Filter papers</span><button className="pb-x" onClick={() => setOpen(false)} aria-label="Close filters"><svg viewBox="0 0 24 24" aria-hidden><path d="M6 6 18 18M18 6 6 18" /></svg></button></div>
 
           <label className="pb-search">
             <svg viewBox="0 0 24 24" aria-hidden><circle cx="11" cy="11" r="7" /><path d="M20,20 L16,16" /></svg>
@@ -105,7 +106,7 @@ export default function PubBrowser() {
 
           <div className="pb-side-foot">
             <button className="pb-reset" onClick={reset}>Reset</button>
-            <button className="btn pb-done" onClick={() => setOpen(false)}>Show {list.length} papers<i>→</i></button>
+            <button className="btn pb-done" onClick={() => setOpen(false)}>Show {list.length} papers<Arrow /></button>
           </div>
         </div>
       </aside>
@@ -134,11 +135,11 @@ export default function PubBrowser() {
                   <div className="pub-au"><Authors s={p.authors} /></div>
                   <div className="pub-jr"><i>{p.journal}</i>{p.cites > 0 && <span className="pub-c">· {p.cites} citations</span>}</div>
                 </div>
-                <span className="pub-read"><span>Read</span><i>↗</i></span>
+                <span className="pub-read"><span>Read</span><Arrow d="up-right" /></span>
               </article>
             );
           })}
-          {!list.length && <div className="pb-none"><p>No papers match those filters.</p><button className="btn" onClick={reset}>Show all papers<i>→</i></button></div>}
+          {!list.length && <div className="pb-none"><p>No papers match those filters.</p><button className="btn" onClick={reset}>Show all papers<Arrow /></button></div>}
         </div>
       </div>
     </div>

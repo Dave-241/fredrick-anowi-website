@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { EXAMINING, PERSON, THESES, pubByN, thesisWash } from "@/lib/content";
 import Botanical from "@/components/Botanical";
-import { Doodle } from "@/components/Bits";
+import { Arrow, Doodle } from "@/components/Bits";
 
 export const metadata: Metadata = { title: "Students", description: `Master's and doctoral students supervised by ${PERSON.full}.` };
 
@@ -46,7 +46,7 @@ export default function Mentoring() {
                     <ol className="phd-road">
                       {t.steps.map((s, n) => <li key={s.t}><b>0{n + 1}</b><span>{s.t}</span><em>{s.d}</em></li>)}
                     </ol>
-                    <div className="phd-foot"><span>{t.student}</span><i aria-hidden>→</i></div>
+                    <div className="phd-foot"><span>{t.student}</span><Arrow /></div>
                   </div>
                 </Link>
               );
@@ -77,7 +77,7 @@ export default function Mentoring() {
                     <span className="label">Paper · {p.year}</span>
                     <h4>{p.title}</h4>
                     <p><i>{p.journal}</i></p>
-                    <span className="mp-read">Read the paper <i>↗</i></span>
+                    <span className="mp-read">Read the paper <Arrow d="up-right" /></span>
                   </article>
                 ) : <div />}
               </div>
@@ -104,7 +104,7 @@ export default function Mentoring() {
 
       <section className="sec wrap tp-cta-in">
         <h2 className="h2 rv" style={{ maxWidth: "14ch" }}>Thinking of an M.Pharm <em>or a Ph.D.?</em></h2>
-        <a className="btn big rv" href={`mailto:${PERSON.email}?subject=${encodeURIComponent("Prospective M.Pharm or Ph.D. student")}`}>Write to Prof. Anowi<i>→</i></a>
+        <a className="btn big rv" href={`mailto:${PERSON.email}?subject=${encodeURIComponent("Prospective M.Pharm or Ph.D. student")}`}>Write to Prof. Anowi<Arrow /></a>
       </section>
     </>
   );

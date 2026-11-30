@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CONTACT_TOPICS, PERSON } from "@/lib/content";
+import { Arrow } from "@/components/Bits";
 
 export const metadata: Metadata = { title: "Contact", description: `Write to ${PERSON.full} at ${PERSON.uni}.` };
 
@@ -25,7 +26,7 @@ export default function Contact() {
         <div className="topics">
           {CONTACT_TOPICS.map((t, i) => (
             <a key={t.t} className={`topic ${t.tone} rv`} data-delay={String((i % 3) * 70)} href={`mailto:${PERSON.email}?subject=${encodeURIComponent(t.s)}`}>
-              <h3>{t.t}</h3><span>Write about this <i>→</i></span>
+              <h3>{t.t}</h3><span>Write about this <Arrow /></span>
             </a>
           ))}
         </div>
@@ -35,7 +36,7 @@ export default function Contact() {
         <div className="find-grid">
           <div className="find-map rv">
             <iframe title="Map: Faculty of Pharmaceutical Sciences, Nnamdi Azikiwe University, Agulu" src={`https://www.google.com/maps?q=${encodeURIComponent(MAPQ)}&z=15&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-            <a className="find-dir" href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(MAPQ)}`} target="_blank" rel="noreferrer">Get directions <i>↗</i></a>
+            <a className="find-dir" href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(MAPQ)}`} target="_blank" rel="noreferrer">Get directions <Arrow d="up-right" /></a>
           </div>
           <div className="find-card rv" data-delay="100">
             <span className="find-stamp" aria-hidden><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" /><circle cx="50" cy="50" r="36" strokeDasharray="2 4" /><text x="50" y="47" textAnchor="middle">AGULU</text><text x="50" y="62" textAnchor="middle" className="s">{PERSON.coords[0]}</text></svg></span>
@@ -45,7 +46,7 @@ export default function Contact() {
               {PERSON.dept}<br />{PERSON.faculty}<br />{PERSON.uni}<br />{PERSON.place}
             </address>
             <div className="find-coords"><span>{PERSON.coords[0]}</span><span>{PERSON.coords[1]}</span></div>
-            <a className="find-mail" href={`mailto:${PERSON.email}`}><small>Email</small>{PERSON.email}<i>→</i></a>
+            <a className="find-mail" href={`mailto:${PERSON.email}`}><small>Email</small>{PERSON.email}<Arrow /></a>
           </div>
         </div>
 
@@ -56,7 +57,7 @@ export default function Contact() {
               <span className="prof-ab">{x.ab}</span>
               <small>{x.k}</small>
               <b>{x.v}</b>
-              <i aria-hidden>↗</i>
+              <Arrow d="up-right" />
             </a>
           ))}
         </div>

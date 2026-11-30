@@ -6,6 +6,7 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { FLY_WORDS, METRICS } from "@/lib/content";
+import { Arrow } from "./Bits";
 
 const VERT = /* glsl */ `
   uniform float uTime; uniform float uBend; uniform float uPhase; uniform float uCurl;
@@ -77,10 +78,12 @@ export default function FlyingPapers() {
       const vh = innerHeight;
       const r = bw.getBoundingClientRect();
       const pb = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh)));
-      kB = ss(0.0, 0.42, pb);
-      el.style.setProperty("--gk", ss(0.0, 0.3, pb).toFixed(3));
-      el.classList.toggle("is-b", pb > 0.3);
-      el.classList.toggle("is-done", pb > 0.5);
+      // phones: the ring forms in the first quarter of the pinned stretch, so it happens quickly
+      const ph = innerWidth < 760;
+      kB = ss(0.0, ph ? 0.24 : 0.42, pb);
+      el.style.setProperty("--gk", ss(0.0, ph ? 0.18 : 0.3, pb).toFixed(3));
+      el.classList.toggle("is-b", pb > (ph ? 0.18 : 0.3));
+      el.classList.toggle("is-done", pb > (ph ? 0.3 : 0.5));
       // the word nearest the middle of the screen lights up
       let best = -1, bd = 1e9;
       lis.forEach((li, i) => {
@@ -153,10 +156,10 @@ export default function FlyingPapers() {
         const sheet = (R * 0.62) / 1.31;                           // a sheet's height is 62% of the radius
         spin += dt * 0.12 * kB;
         papers.forEach((q, i) => {
-          const target = Math.min(1, Math.max(0, kB * 1.7 - (i / N) * 0.7));
-          q.k += (target - q.k) * Math.min(1, dt * 4.5);
+          const target = Math.min(1, Math.max(0, kB * (phone ? 2.2 : 1.7) - (i / N) * (phone ? 0.5 : 0.7)));
+          q.k += (target - q.k) * Math.min(1, dt * (phone ? 8 : 4.5));
           const k = q.k * q.k * (3 - 2 * q.k);
-          q.u = (q.u + dt * q.speed * (1 - k)) % 1;
+          q.u = (q.u + dt * q.speed * (phone ? 1.7 : 1) * (1 - k)) % 1;
           const d = cam.position.z - q.z, hw = tanH * d * cam.aspect, hh = tanH * d;
           const margin = q.s * 1.4;                                // fully off-screen before it wraps round
           // tall, narrow screens: the sheets float upward in lanes that stay inside the screen width
@@ -220,7 +223,7 @@ export default function FlyingPapers() {
           <div className="fly-b-copy">
             <h2 className="fly-h">All of them, <em>in one place.</em></h2>
             <p>Search them by plant, by year or by journal.</p>
-            <Link href="/publications" className="btn big fly-btn"><span>Browse every paper</span><i>→</i></Link>
+            <Link href="/publications" className="btn big fly-btn"><span>Browse every paper</span><Arrow /></Link>
           </div>
         </div>
       </div>

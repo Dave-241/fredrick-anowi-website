@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { HERO, JOURNEY, PERSON, SPECIMENS, THESES, papersFor } from "@/lib/content";
 import Botanical from "./Botanical";
-import { LooseLeaf } from "./Bits";
+import { Arrow, ArrowSvg, LooseLeaf } from "./Bits";
 
 /* ---------- hero ---------- */
 function Clock() {
@@ -87,7 +87,7 @@ export function Trail() {
   }, []);
 
   return (
-    <div className="trail" ref={sec} style={{ ["--n" as any]: n }}>
+    <div className="trail" ref={sec} style={{ ["--n" as any]: n, ["--k" as any]: k }}>
       <svg className="trail-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
         <path d={d} className="trail-ghost" vectorEffect="non-scaling-stroke" />
         <path ref={path} d={d} className="trail-line" vectorEffect="non-scaling-stroke" pathLength={1} strokeDasharray="1 1" strokeDashoffset="1" />
@@ -108,9 +108,10 @@ export function Trail() {
 
 /* ---------- specimens: a staggered wall of herbarium sheets ---------- */
 export function SpecimenGrid() {
+  const [all, setAll] = useState(false);
   return (
     <>
-      <div className="herbs">
+      <div className={`herbs${all ? " all" : ""}`}>
         {SPECIMENS.map((x, i) => {
           const n = papersFor(x.latin).length;
           return (
@@ -125,12 +126,15 @@ export function SpecimenGrid() {
                 <h3><i>{x.latin}</i></h3>
                 <p className="hs-text">{x.text}</p>
                 <div className="hs-tags">{x.tested.map((t) => <span key={t} className="tag">{t}</span>)}</div>
-                <span className="hs-go">See the {n} {n === 1 ? "paper" : "papers"}<i>→</i></span>
+                <span className="hs-go">See the {n} {n === 1 ? "paper" : "papers"}<Arrow /></span>
               </div>
             </Link>
           );
         })}
       </div>
+      <button className={`btn ghost hs-more${all ? " open" : ""}`} onClick={() => setAll(!all)} aria-expanded={all}>
+        <span>{all ? "Show fewer plants" : `See all ${SPECIMENS.length} plants`}</span><Arrow d={all ? "up" : "down"} />
+      </button>
       <p className="credits">
         Plant photos: {SPECIMENS.filter((x) => x.credit).map((x, i, a) => (
           <span key={x.id}><a href={x.creditUrl} target="_blank" rel="noreferrer"><i>{x.latin}</i>, {x.credit!.replace(/^Photo: /, "")}</a>{i < a.length - 1 ? "; " : ". "}</span>
@@ -154,9 +158,10 @@ export function StudentCards() {
           <h3><i>{t.plant}</i></h3>
           <p className="stc-t">{t.title}</p>
           <p className="stc-who">{t.student} · {t.year}</p>
-          <span className="stc-go">Read about this thesis<i>→</i></span>
+          <span className="stc-go">Read about this thesis<Arrow /></span>
         </Link>
       ))}
+      <Link href="/mentoring" className="btn ghost stc-all"><span>See all students</span><Arrow /></Link>
     </div>
   );
 }
@@ -169,7 +174,7 @@ export function ThesisList({ items = THESES }: { items?: typeof THESES }) {
       {items.map((t, i) => (
         <div key={t.title} className={`ti${open === i ? " open" : ""}`}>
           <button className="ti-h" onClick={() => setOpen(open === i ? -1 : i)} aria-expanded={open === i}>
-            <i className="ti-chev" aria-hidden>⌄</i>
+            <i className="ti-chev" aria-hidden><ArrowSvg d="down" /></i>
             <span className="ti-plant"><em>{t.plant}</em></span>
             <span className={`pill ${t.status === "Completed" ? "done" : "grow"}`}><b />{t.status}</span>
           </button>
