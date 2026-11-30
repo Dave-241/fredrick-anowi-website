@@ -912,18 +912,18 @@ h1, h2, h3, .h2, .hero-title, .hero-kicker, .big-fill, .caps-fill, .stat b, .fly
 @media (hover: hover) { .cert:hover { transform: rotate(0) translateY(-6px); } }
 
 .bento { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-.bento > div { border-radius: 22px; padding: 22px 22px 20px; display: flex; flex-direction: column; gap: 6px; min-height: 210px; background: var(--card); }
+.bento > div { border-radius: 22px; padding: 24px 24px 22px; display: flex; flex-direction: column; gap: 6px; min-height: 210px; background: var(--card); }
 .bento-senate { grid-column: span 2; grid-row: span 2; background: var(--ink) !important; color: var(--paper); justify-content: flex-end; min-height: 440px !important; position: relative; overflow: hidden; }
 .bento-senate::before { content: ""; position: absolute; right: -60px; top: -60px; width: 300px; height: 300px; border-radius: 50%; border: 1.5px dashed rgba(255, 226, 122, .45); }
 .bento-senate h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.2rem, 3.6vw, 3.6rem); line-height: 1; }
-.bento-senate p { color: #c9d1b8; }
+.bento-senate p { color: #c9d1b8; font-size: 1.2rem; }
 .bento-senate b { color: var(--lemon); }
-.bento-g { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; color: var(--olive); margin-bottom: auto; }
+.bento-g { font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; color: var(--olive); margin-bottom: auto; }
 .bento-senate .bento-g { color: var(--lemon); margin-bottom: auto; }
 .bento-c.lemon { background: var(--lemon2); } .bento-c.sage { background: var(--sage2); } .bento-c.sky { background: var(--sky2); } .bento-c.blush { background: var(--blush2); }
-.bento-c h3 { font-size: 1.15rem; font-weight: 480; line-height: 1.25; margin-top: 16px; }
-.bento-c p { font-size: .92rem; color: var(--ink2); }
-.bento > div b { font-weight: 500; font-size: .92rem; margin-top: 6px; }
+.bento-c h3 { font-size: clamp(1.5rem, 1.9vw, 2.1rem); font-weight: 420; line-height: 1.12; margin-top: 18px; letter-spacing: -.01em; }
+.bento-c p { font-size: 1.05rem; color: var(--ink2); margin-top: 4px; }
+.bento > div b { font-weight: 550; font-size: 1.05rem; margin-top: 10px; }
 
 .ab-comm { position: relative; overflow: hidden; }
 .ab-comm-plant { position: absolute; right: -6%; top: -4%; width: min(520px, 48vw); opacity: .16; pointer-events: none; }
