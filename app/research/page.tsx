@@ -5,7 +5,7 @@ import Botanical from "@/components/Botanical";
 import PlantList from "@/components/PlantList";
 import { ArrowSvg, Doodle } from "@/components/Bits";
 
-export const metadata: Metadata = { title: "Research", description: "Medicinal plants used in Nigerian traditional medicine, tested in the laboratory against microbes, malaria, fever, pain and more." };
+export const metadata: Metadata = { title: "Research", description: "Nigerian medicinal plants used in healing infectious, communicable and non-communicable diseases, and in the well-being of patients, tested in the laboratory." };
 
 export default function Research() {
   const plants = Object.entries(PUBS.reduce<Record<string, number>>((a, p) => { if (p.plant) a[p.plant] = (a[p.plant] || 0) + 1; return a; }, {})).sort((a, b) => b[1] - a[1]);
@@ -21,7 +21,7 @@ export default function Research() {
         <div className="ph-plant" aria-hidden><Botanical kind="baphia" seed={3} wash="#ffe27a" /></div>
         <p className="label rv">Research</p>
         <h1 className="rv">Does the remedy <em>really work?</em></h1>
-        <p className="lead rv" data-delay="120">Pharmacognosy is the study of medicines that come from plants and other natural sources. His work takes the plants Nigerian healers already use and tests them properly: what is in them, what they do and whether they are safe.</p>
+        <p className="lead rv" data-delay="120">Pharmacognosy is the study of medicines that come from plants and other natural sources. His research is on Nigerian medicinal plants used in healing infectious, communicable and non-communicable diseases, and in the well-being of patients: what is in them, what they do and whether they are safe.</p>
       </section>
 
       <section className="sec wrap r-areas">

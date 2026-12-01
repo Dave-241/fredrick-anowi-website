@@ -9,7 +9,7 @@ import PaperSheet from "@/components/PaperSheet";
 import { PERSON } from "@/lib/content";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://fredrick-anowi-website.vercel.app";
-const DESC = "Prof. Sir Fredrick Chinedu Anowi, Professor of Pharmacognosy and Traditional Medicine at Nnamdi Azikiwe University. He tests the medicinal plants Nigerian healers use against microbes, malaria, fever and pain.";
+const DESC = "Prof. Sir Fredrick Chinedu Anowi, Professor of Pharmacognosy and Traditional Medicine at Nnamdi Azikiwe University. He researches Nigerian medicinal plants used in healing infectious, communicable and non-communicable diseases, and in the well-being of patients.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),

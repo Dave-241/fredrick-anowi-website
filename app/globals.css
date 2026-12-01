@@ -1241,3 +1241,6 @@ html, body { max-width: 100%; overflow-x: clip; }
 .pb-x svg, .pl-x svg { width: 24px; height: 24px; fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; }
 .pl-x svg { width: 18px; height: 18px; }
 @media (max-width: 899px) { .mstep:nth-child(3) { background: #e8f3c9; } }
+/* desktop hero: keep the intro clear of the portrait's shoulders */
+@media (min-width: 900px) { .hero-lead { max-width: max(15em, calc(50vw - min(39vh, 31vw) - var(--pad) - 28px)); } }
+@media (min-width: 900px) and (max-width: 1399px) { .hero-lead { background: rgba(243, 236, 220, .92); padding: 16px 20px; margin-left: -20px; border-radius: 16px; max-width: 21em; } }

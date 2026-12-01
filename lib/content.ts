@@ -54,13 +54,13 @@ export const METRICS = {
 
 export const HERO = {
   kicker: "Pharmacognosy · Traditional Medicine",
-  lead: "Professor of Pharmacognosy and Traditional Medicine at Nnamdi Azikiwe University. Pharmacist since 1983. He takes the plants Nigerian healers trust into the laboratory and asks whether they really work.",
+  lead: "Professor of Pharmacognosy and Traditional Medicine at Nnamdi Azikiwe University. Pharmacist since 1983. He researches Nigerian medicinal plants used in healing infectious, communicable and non-communicable diseases, and in the well-being of patients.",
   notes: ["Nauclea latifolia", "n-hexane → methanol", "Wistar rats", "phytochemical screen", "Rubiaceae", "TLC plate", "cold maceration", "Baphia pubescens", "B.Pharm '83"],
 };
 
 /* The big paragraph that fills in as you scroll. [leaf], [flask], [paper], [mortar] are little drawings. */
 export const STATEMENT =
-  "For more than forty years he has asked one question of the plants our grandmothers swear by [leaf] — does it really work? He dries the leaf, grinds it in the mortar [mortar], draws out the extract [flask] and tests it against microbes, malaria and fever, then writes down exactly what he finds [paper] so that traditional medicine can stand on evidence.";
+  "For more than forty years he has asked one question of the plants our grandmothers swear by [leaf] — does it really work? He dries the leaf, grinds it in the mortar [mortar], draws out the extract [flask] and tests it against infectious, communicable and non-communicable diseases, then writes down exactly what he finds [paper] so that traditional medicine can stand on evidence, for the well-being of patients.";
 
 /* The trail on the home page: his road from a pharmacy internship to a professorship. */
 export const JOURNEY = [
@@ -132,7 +132,7 @@ export const METHOD = [
 export const BIO = [
   "Prof. Sir Fredrick Chinedu Anowi is Professor of Pharmacognosy and Traditional Medicine in the Faculty of Pharmaceutical Sciences, Nnamdi Azikiwe University, Agulu campus.",
   "He qualified as a pharmacist at the University of Nigeria, Nsukka in 1983 and spent nineteen years in industry as a Superintendent Pharmacist before entering the university. He holds an M.Sc. in Toxicology from the University of Port Harcourt, and an M.Pharm and Ph.D. in Pharmacognosy from Nnamdi Azikiwe University.",
-  "His research takes the medicinal plants used by Nigerian traditional healers into the laboratory: their chemistry, whether they work against microbes, malaria, fever and pain, and whether they are safe. He has written more than seventy papers and supervises master's and doctoral students.",
+  "His research is on Nigerian medicinal plants used in healing infectious, communicable and non-communicable diseases, and in the well-being of patients. He takes these plants into the laboratory: their chemistry, whether they work, and whether they are safe. He has written more than seventy papers and supervises master's and doctoral students.",
   "He headed the Department of Pharmacognosy and Traditional Medicine from 2018 to 2021 and earlier headed Pharmaceutics and Pharmaceutical Microbiology at Madonna University. Outside the laboratory he has served as President of Ogidi Union Nigeria and is a Knight of St. Mulumba.",
 ];
 
