@@ -91,7 +91,7 @@ export function Footer() {
       <div className="foot-sky"><Landscape scene="valley" /></div>
       <div className="foot-card">
         <div className="foot-cta">
-          <p className="foot-big">A plant you want tested,<br />a thesis to supervise,<br /><em>a question about either?</em></p>
+          <p className="foot-big">A plant you want studied,<br />a thesis to supervise,<br /><em>a question about either?</em></p>
           <a className="btn big foot-send" href={`mailto:${PERSON.email}`}><span>Send him an email</span><Arrow d="up-right" /></a>
         </div>
         <div className="foot-grid">

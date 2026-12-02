@@ -1,5 +1,5 @@
 "use client";
-/* After readily.ai: blank sheets drift across the screen behind a list of what he tests plants for,
+/* After readily.ai: blank sheets drift across the screen behind a list of what he studies plants for,
    then gather into a ring around the paper count, while the background turns forest green.
    The words are in the normal page flow (nothing pinned can overflow a short window), the ring is
    sized from the window, and the sheets are measured against real DOM boxes every frame. */
@@ -209,8 +209,8 @@ export default function FlyingPapers() {
       <div className="fly-a">
         <p className="label">{METRICS.papers} papers and counting</p>
         <h2 className="fly-h">Every paper asks the same question: <em>does this plant work?</em></h2>
-        <p className="fly-sub label">Tested for</p>
-        <ul className="fly-words" ref={words} aria-label="What he tests plants for">
+        <p className="fly-sub label">Studied for</p>
+        <ul className="fly-words" ref={words} aria-label="What he studies plants for">
           {FLY_WORDS.map((w) => <li key={w}>{w}</li>)}
         </ul>
       </div>

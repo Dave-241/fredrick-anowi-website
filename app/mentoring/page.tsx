@@ -31,7 +31,7 @@ export default function Mentoring() {
           <div className="sec-h">
             <p className="label rv">Doctoral, in progress</p>
             <h2 className="h2 rv">Three doctorates, <em>three plants.</em></h2>
-            <p className="lead rv">Every Ph.D. follows the same road: standardise the plant, test what it does, then isolate the compounds that do it.</p>
+            <p className="lead rv">Every Ph.D. follows the same road: standardise the plant, find out what it does, then isolate the compounds that do it.</p>
           </div>
           <div className="st-phd-grid">
             {going.map((t, k) => {

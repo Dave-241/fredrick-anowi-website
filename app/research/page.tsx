@@ -5,7 +5,7 @@ import Botanical from "@/components/Botanical";
 import PlantList from "@/components/PlantList";
 import { ArrowSvg, Doodle } from "@/components/Bits";
 
-export const metadata: Metadata = { title: "Research", description: "Nigerian medicinal plants used in healing infectious, communicable and non-communicable diseases, and in the well-being of patients, tested in the laboratory." };
+export const metadata: Metadata = { title: "Research", description: "Nigerian medicinal plants used in healing infectious, communicable and non-communicable diseases, and in the well-being of patients." };
 
 export default function Research() {
   const plants = Object.entries(PUBS.reduce<Record<string, number>>((a, p) => { if (p.plant) a[p.plant] = (a[p.plant] || 0) + 1; return a; }, {})).sort((a, b) => b[1] - a[1]);
@@ -25,7 +25,7 @@ export default function Research() {
       </section>
 
       <section className="sec wrap r-areas">
-        <div className="sec-h"><p className="label rv">What he tests for</p><h2 className="h2 rv">Six kinds <em>of question.</em></h2></div>
+        <div className="sec-h"><p className="label rv">What he studies</p><h2 className="h2 rv">Six kinds <em>of question.</em></h2></div>
         <div className="areas">
           {AREAS.map((a, i) => {
             const n = PUBS.filter((p) => p.area === a.id).length;
@@ -41,7 +41,7 @@ export default function Research() {
       </section>
 
       <section className="sec wrap rmx-sec">
-        <div className="sec-h"><p className="label rv">The map of his work</p><h2 className="h2 rv">Which plant, <em>tested for what.</em></h2><p className="lead rv">Every plant he has written about more than once, against the six questions. Tap one to read those papers.</p></div>
+        <div className="sec-h"><p className="label rv">The map of his work</p><h2 className="h2 rv">Which plant, <em>studied for what.</em></h2><p className="lead rv">Every plant he has written about more than once, against the six questions. Tap one to read those papers.</p></div>
         <div className="rmx-scroll rv">
           <table className="rmx">
             <thead><tr><th />{AREAS.map((a) => <th key={a.id} scope="col"><span>{a.label}</span></th>)}<th scope="col"><span>Papers</span></th></tr></thead>

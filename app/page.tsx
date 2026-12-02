@@ -51,7 +51,7 @@ export default function Home() {
               <p className="label rv">The specimens</p>
               <h2 className="h2 rv">Six plants he keeps<br /><em>coming back to.</em></h2>
             </div>
-            <p className="lead rv">Each one has been dried, ground, extracted and tested in his laboratory, often for years. Tap a plant to read the papers on it.</p>
+            <p className="lead rv">Each one has been dried, ground, extracted and studied in his laboratory, often for years. Tap a plant to read the papers on it.</p>
           </div>
           <SpecimenGrid />
         </div>
@@ -87,7 +87,7 @@ export default function Home() {
           <div className="st-copy">
             <p className="label rv">His students</p>
             <h2 className="h2 rv">One student,<br /><em>one plant.</em></h2>
-            <p className="lead rv">Every thesis he supervises takes a single medicinal plant from the field to the bench: identify it, standardise it, test what it does and, at doctoral level, isolate the compounds behind it.</p>
+            <p className="lead rv">Every thesis he supervises takes a single medicinal plant from the field to the bench: identify it, standardise it, find out what it does and, at doctoral level, isolate the compounds behind it.</p>
             <Link href="/mentoring" className="btn rv"><span>Meet his students</span><Arrow /></Link>
           </div>
           <figure className="st-photo rv" data-delay="120">

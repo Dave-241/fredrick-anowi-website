@@ -60,7 +60,7 @@ export const HERO = {
 
 /* The big paragraph that fills in as you scroll. [leaf], [flask], [paper], [mortar] are little drawings. */
 export const STATEMENT =
-  "For more than forty years he has asked one question of the plants our grandmothers swear by [leaf] — does it really work? He dries the leaf, grinds it in the mortar [mortar], draws out the extract [flask] and tests it against infectious, communicable and non-communicable diseases, then writes down exactly what he finds [paper] so that traditional medicine can stand on evidence, for the well-being of patients.";
+  "For more than forty years he has asked one question of the plants our grandmothers swear by [leaf] — does it really work? He dries the leaf, grinds it in the mortar [mortar], draws out the extract [flask] and studies it for infectious, communicable and non-communicable diseases, then writes down exactly what he finds [paper] so that traditional medicine can stand on evidence, for the well-being of patients.";
 
 /* The trail on the home page: his road from a pharmacy internship to a professorship. */
 export const JOURNEY = [
@@ -92,10 +92,10 @@ const WM = (path: string) => `https://upload.wikimedia.org/wikipedia/commons/thu
 export const SPECIMENS: Specimen[] = [
   { id: "baphia", photo: WM("1/1e/Baphia_pubescens-NMNH-13241545.jpg"), credit: "Herbarium sheet, Smithsonian NMNH (CC0)", creditUrl: "https://commons.wikimedia.org/wiki/File:Baphia_pubescens-NMNH-13241545.jpg", latin: "Baphia pubescens", common: "", family: "Leguminosae", kind: "baphia", wash: "#ffe27a", code: "PHD · 2019",
     tested: ["Antipyretic", "Analgesic", "Anti-inflammatory", "Antimalarial", "Toxicology"],
-    text: "The plant of his doctorate. Over a decade he has tested its leaves for fever, pain, swelling and malaria, and measured how safe they are." },
+    text: "The plant of his doctorate. Over a decade he has studied its leaves for fever, pain, swelling and malaria, and measured how safe they are." },
   { id: "nauclea", photo: WM("c/c2/Sarcocephalus_latifolius_MS_0970.jpg"), credit: "Photo: Marco Schmidt (CC BY-SA 3.0)", creditUrl: "https://commons.wikimedia.org/wiki/File:Sarcocephalus_latifolius_MS_0970.jpg", latin: "Nauclea latifolia", common: "African peach", family: "Rubiaceae", kind: "nauclea", wash: "#a9e6b0", code: "NAU · 2012",
     tested: ["Antimicrobial", "Antimalarial"],
-    text: "Leaves and stem bark, extracted with one solvent after another, tested against bacteria, fungi and the malaria parasite." },
+    text: "Leaves and stem bark, extracted with one solvent after another, and studied against bacteria, fungi and the malaria parasite." },
   { id: "garcinia", photo: WM("1/1b/Garcinia_Kola_Fruits_m%C3%BBrs.jpg"), credit: "Photo: Hiobson (CC BY-SA 4.0)", creditUrl: "https://commons.wikimedia.org/wiki/File:Garcinia_Kola_Fruits_m%C3%BBrs.jpg", latin: "Garcinia kola", common: "Bitter kola", family: "Clusiaceae", kind: "garcinia", wash: "#f6c59b", code: "GK · 2013",
     tested: ["Antimicrobial", "Gastric acid", "Cough"],
     text: "The bitter kola every Nigerian knows. He studied its seed extracts on microbes, on stomach acid and on the throat." },
@@ -107,13 +107,13 @@ export const SPECIMENS: Specimen[] = [
     text: "Fractions of the leaf extract against bacteria. It is his most cited paper." },
   { id: "picralima", photo: WM("9/96/Picralima_Nitida_-_03.jpg"), credit: "Photo: Hiobson (CC BY-SA 4.0)", creditUrl: "https://commons.wikimedia.org/wiki/File:Picralima_Nitida_-_03.jpg", latin: "Picralima nitida", common: "Akuamma", family: "Apocynaceae", kind: "picralima", wash: "#f3b8c8", code: "PN · 2023",
     tested: ["Hepatoprotective", "Antimalarial"],
-    text: "Recent work: protecting the liver, and testing its leaves against drug-resistant malaria in animal models." },
+    text: "Recent work: protecting the liver, and studying its leaves against drug-resistant malaria in animal models." },
 ];
 
-/* What the plants were tested for, used by the flying-papers section and paper filters. */
+/* What the plants were studied for, used by the flying-papers section and paper filters. */
 export const AREAS = [
-  { id: "microbes", label: "Antimicrobial", text: "Extracts tested against bacteria and fungi." },
-  { id: "malaria", label: "Antimalarial", text: "Suppressive and curative tests against the malaria parasite." },
+  { id: "microbes", label: "Antimicrobial", text: "Extracts studied against bacteria and fungi." },
+  { id: "malaria", label: "Antimalarial", text: "Suppressive and curative studies against the malaria parasite." },
   { id: "fever", label: "Fever, pain & swelling", text: "Antipyretic, analgesic and anti-inflammatory studies." },
   { id: "gut", label: "Stomach & gut", text: "Diarrhoea, spasm, ulcer and gastric acid." },
   { id: "metabolic", label: "Liver, blood & sugar", text: "Diabetes, liver protection, blood and reviews of drug therapy." },
@@ -124,8 +124,8 @@ export const FLY_WORDS = ["Antimicrobial", "Antimalarial", "Antipyretic", "Analg
 export const METHOD = [
   { step: "Collect", text: "Find the plant healers use, collect it and have it identified by a botanist." },
   { step: "Extract", text: "Dry, grind and pull out its chemistry with solvents of rising strength." },
-  { step: "Screen", text: "Run phytochemical tests and chromatography to see what is inside." },
-  { step: "Test", text: "Check the extract against microbes, parasites, fever or pain in the lab." },
+  { step: "Screen", text: "Run phytochemical screening and chromatography to see what is inside." },
+  { step: "Evaluate", text: "Check the extract against microbes, parasites, fever or pain in the lab." },
   { step: "Check safety", text: "Measure toxicity, so that a remedy that works is also safe to use." },
 ];
 
@@ -211,17 +211,17 @@ export type Thesis = {
 };
 export const THESES: Thesis[] = [
   { slug: "euphorbia-tirucalli", status: "Ongoing", level: "Ph.D.", student: "Lawrence Uchenna Nwankwo", plant: "Euphorbia tirucalli", family: "Euphorbiaceae", common: "Pencil cactus", title: "Pharmacognostic standardisation, anti-BPH investigation and isolation of anti-BPH compounds of Euphorbia tirucalli stem extract", year: "2025",
-    steps: [{ t: "Standardise", d: "Set the identity and quality standards for the stem and its extract." }, { t: "Test", d: "Check the extract against benign prostatic hyperplasia (BPH), an enlarged prostate." }, { t: "Isolate", d: "Find and isolate the compounds responsible for the effect." }] },
+    steps: [{ t: "Standardise", d: "Set the identity and quality standards for the stem and its extract." }, { t: "Evaluate", d: "Check the extract against benign prostatic hyperplasia (BPH), an enlarged prostate." }, { t: "Isolate", d: "Find and isolate the compounds responsible for the effect." }] },
   { slug: "dacryodes-edulis", status: "Ongoing", level: "Ph.D.", student: "Favour Ndu", plant: "Dacryodes edulis", family: "Burseraceae", common: "African pear (ube)", title: "Pharmacognostic standardisation, anti-neurodegenerative investigation and isolation of bioactive compounds of Dacryodes edulis for Parkinson's disease", year: "2025",
-    steps: [{ t: "Standardise", d: "Set the identity and quality standards for the plant material." }, { t: "Test", d: "Look for protection against nerve-cell damage, with Parkinson's disease in view." }, { t: "Isolate", d: "Isolate the bioactive compounds behind the activity." }] },
+    steps: [{ t: "Standardise", d: "Set the identity and quality standards for the plant material." }, { t: "Evaluate", d: "Look for protection against nerve-cell damage, with Parkinson's disease in view." }, { t: "Isolate", d: "Isolate the bioactive compounds behind the activity." }] },
   { slug: "irvingia-wombolu", status: "Ongoing", level: "Ph.D.", student: "Patience Onize Etuwoma", plant: "Irvingia wombolu", family: "Irvingiaceae", common: "Bush mango", title: "Pharmacognostic standardisation, antioxidant investigations and isolation of bioactive constituents of the stem bark of Irvingia wombolu", year: "2025",
-    steps: [{ t: "Standardise", d: "Set the identity and quality standards for the stem bark." }, { t: "Test", d: "Measure its antioxidant activity." }, { t: "Isolate", d: "Isolate the bioactive constituents of the bark." }] },
+    steps: [{ t: "Standardise", d: "Set the identity and quality standards for the stem bark." }, { t: "Evaluate", d: "Measure its antioxidant activity." }, { t: "Isolate", d: "Isolate the bioactive constituents of the bark." }] },
   { slug: "bryophyllum-pinnatum", status: "Completed", level: "M.Pharm", student: "Kosisochukwu Okoye", plant: "Bryophyllum pinnatum", family: "Crassulaceae", common: "Resurrection plant (oda opue)", title: "Pharmacognostic profile and sedative / hypnotic properties of Bryophyllum pinnatum stem", year: "2024", pub: 9,
-    steps: [{ t: "Profile", d: "A full pharmacognostic profile of the stem." }, { t: "Test", d: "Sedative and sleep-inducing (hypnotic) effects of the extract and its fractions." }, { t: "Publish", d: "Published with Prof. Anowi in 2023." }] },
+    steps: [{ t: "Profile", d: "A full pharmacognostic profile of the stem." }, { t: "Evaluate", d: "Sedative and sleep-inducing (hypnotic) effects of the extract and its fractions." }, { t: "Publish", d: "Published with Prof. Anowi in 2023." }] },
   { slug: "picralima-nitida", status: "Completed", level: "M.Pharm", student: "Mary O. Akinlade", plant: "Picralima nitida", family: "Apocynaceae", common: "Akuamma", title: "Pharmacognostic profiling and hepatoprotective activity of the methanol extract and fractions of Picralima nitida leaves", year: "2024", pub: 8,
-    steps: [{ t: "Profile", d: "A full pharmacognostic profile of the leaves." }, { t: "Test", d: "Whether the extract and its fractions protect the liver." }, { t: "Publish", d: "Published with Prof. Anowi in 2023." }] },
+    steps: [{ t: "Profile", d: "A full pharmacognostic profile of the leaves." }, { t: "Evaluate", d: "Whether the extract and its fractions protect the liver." }, { t: "Publish", d: "Published with Prof. Anowi in 2023." }] },
   { slug: "irvingia-gabonensis", status: "Completed", level: "M.Pharm", student: "Chikaodili Okoben", plant: "Irvingia gabonensis", family: "Irvingiaceae", common: "African mango (ogbono)", title: "Effects of methanolic leaf extract and fractions of Irvingia gabonensis on haematological parameters in splenomegaly-induced rats", year: "2024", pub: 1,
-    steps: [{ t: "Extract", d: "A methanol extract of the leaves, split into fractions." }, { t: "Test", d: "Effects on the blood in rats with an enlarged spleen." }, { t: "Publish", d: "Published with Prof. Anowi in 2024." }] },
+    steps: [{ t: "Extract", d: "A methanol extract of the leaves, split into fractions." }, { t: "Evaluate", d: "Effects on the blood in rats with an enlarged spleen." }, { t: "Publish", d: "Published with Prof. Anowi in 2024." }] },
 ];
 
 export const EXAMINING = [
