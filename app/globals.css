@@ -1244,3 +1244,6 @@ html, body { max-width: 100%; overflow-x: clip; }
 /* desktop hero: keep the intro clear of the portrait's shoulders */
 @media (min-width: 900px) { .hero-lead { max-width: max(15em, calc(50vw - min(39vh, 31vw) - var(--pad) - 28px)); } }
 @media (min-width: 900px) and (max-width: 1399px) { .hero-lead { background: rgba(243, 236, 220, .92); padding: 16px 20px; margin-left: -20px; border-radius: 16px; max-width: 21em; } }
+
+/* Text for search engines and screen readers that is already shown visually nearby */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

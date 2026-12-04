@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { PUBS, areaOf, citation, pubLink, type Pub } from "@/lib/content";
+import { PUBS, areaOf, citation, pubLink, pubPath, type Pub } from "@/lib/content";
 import { Arrow } from "./Bits";
 
 export function Authors({ s }: { s: string }) {
@@ -88,6 +88,7 @@ export default function PaperSheet() {
           <div className="sheet-actions">
             <a className="btn big" href={pubLink(p)} target="_blank" rel="noreferrer"><span>{p.doi ? "Open the full paper" : "Find it on Google Scholar"}</span><Arrow d="up-right" /></a>
             {p.doi && <a className="btn ghost" href={`https://scholar.google.com/scholar?q=${encodeURIComponent(p.title)}`} target="_blank" rel="noreferrer"><span>Google Scholar</span></a>}
+            <a className="btn ghost" href={pubPath(p)}><span>Paper page</span></a>
           </div>
         </div>
       ))}

@@ -4,7 +4,7 @@ import { EXAMINING, PERSON, THESES, pubByN, thesisWash } from "@/lib/content";
 import Botanical from "@/components/Botanical";
 import { Arrow, Doodle } from "@/components/Bits";
 
-export const metadata: Metadata = { title: "Students", description: `Master's and doctoral students supervised by ${PERSON.full}.` };
+export const metadata: Metadata = { title: "Students", description: `Master's and doctoral students supervised by ${PERSON.full}.`, alternates: { canonical: "/mentoring" } };
 
 const KINDS = ["moringa", "garcinia", "buchholzia", "nauclea", "picralima", "baphia"] as const;
 

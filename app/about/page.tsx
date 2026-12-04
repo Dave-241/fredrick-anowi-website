@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { BIO, COMMUNITY, CONFERENCES, EDUCATION, HISTORY, MEMBERSHIPS, PERSON, SERVICE } from "@/lib/content";
 import Botanical from "@/components/Botanical";
 
-export const metadata: Metadata = { title: "About", description: `About ${PERSON.full}: pharmacist since 1983, Professor of Pharmacognosy and Traditional Medicine at Nnamdi Azikiwe University.` };
+export const metadata: Metadata = { title: "About", description: `About ${PERSON.full}: pharmacist since 1983, Professor of Pharmacognosy and Traditional Medicine at Nnamdi Azikiwe University.`, alternates: { canonical: "/about" } };
 
 const YEAR = 2026;
 

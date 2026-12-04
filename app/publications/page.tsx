@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { METRICS, PERSON } from "@/lib/content";
 import PubBrowser from "@/components/PubBrowser";
 
-export const metadata: Metadata = { title: "Papers", description: `All ${METRICS.papers} papers by ${PERSON.full}, searchable by plant, topic and year.` };
+export const metadata: Metadata = { title: "Papers", description: `All ${METRICS.papers} papers by ${PERSON.full}, searchable by plant, topic and year.`, alternates: { canonical: "/publications" } };
 
 export default function Publications() {
   return (

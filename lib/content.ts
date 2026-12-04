@@ -32,6 +32,13 @@ export const PERSON = {
   unizik: "https://profile.unizik.edu.ng/nau3131",
 };
 
+/** His own domain (Dec 2026). Canonical links, sitemap, robots and structured data all use it. */
+export const SITE = "https://www.anowifredrick.com";
+
+/** This site's own page for a paper. */
+export const pubSlug = (p: Pub) => `${p.n}-${p.title.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").split("-").slice(0, 9).join("-")}`;
+export const pubPath = (p: Pub) => `/publications/${pubSlug(p)}`;
+
 export const NAV = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },

@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const t = THESES.find((x) => x.slug === slug);
   if (!t) return {};
-  return { title: `${t.plant}: ${t.level} thesis`, description: `${t.title}. ${t.student}, supervised by ${PERSON.full}.` };
+  return { title: `${t.plant}: ${t.level} thesis`, description: `${t.title}. ${t.student}, supervised by ${PERSON.full}.`, alternates: { canonical: `/mentoring/${t.slug}` } };
 }
 
 export default async function ThesisPage({ params }: { params: Promise<{ slug: string }> }) {

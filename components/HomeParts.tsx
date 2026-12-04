@@ -26,7 +26,7 @@ export function Hero() {
         <b className="hm-4">Agulu, Anambra</b>
       </div>
       <p className="hero-kicker">Prof. Sir <em>Fredrick Chinedu</em></p>
-      <h1 className="hero-title" data-par="-0.08" aria-label={`${PERSON.full}, ${PERSON.title}`}>ANOWI</h1>
+      <h1 className="hero-title" data-par="-0.08"><span className="sr-only">Prof. Sir Fredrick Chinedu </span>ANOWI<span className="sr-only">, {PERSON.title}</span></h1>
       <div className="hero-sprig" aria-hidden><Botanical kind="sprig" seed={11} wash="#cfe9a8" /></div>
       <div className="hero-portrait">
         <img src="/img/portrait-cut.webp" alt={PERSON.full} width={1091} height={862} fetchPriority="high" />

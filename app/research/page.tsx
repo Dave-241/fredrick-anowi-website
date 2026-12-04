@@ -5,7 +5,7 @@ import Botanical from "@/components/Botanical";
 import PlantList from "@/components/PlantList";
 import { ArrowSvg, Doodle } from "@/components/Bits";
 
-export const metadata: Metadata = { title: "Research", description: "Nigerian medicinal plants used in healing infectious, communicable and non-communicable diseases, and in the well-being of patients." };
+export const metadata: Metadata = { title: "Research", description: "Nigerian medicinal plants used in healing infectious, communicable and non-communicable diseases, and in the well-being of patients.", alternates: { canonical: "/research" } };
 
 export default function Research() {
   const plants = Object.entries(PUBS.reduce<Record<string, number>>((a, p) => { if (p.plant) a[p.plant] = (a[p.plant] || 0) + 1; return a; }, {})).sort((a, b) => b[1] - a[1]);

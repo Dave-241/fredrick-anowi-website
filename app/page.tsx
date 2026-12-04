@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { METRICS, PHOTOS, STATEMENT, STORY, topCited } from "@/lib/content";
+import { METRICS, PERSON, PHOTOS, SITE, STATEMENT, STORY, topCited } from "@/lib/content";
 import { Arrow, FillText } from "@/components/Bits";
 import { Coords, Hero, SpecimenGrid, StudentCards, Trail } from "@/components/HomeParts";
 import FlyingPapers from "@/components/FlyingPapers";
@@ -9,6 +9,7 @@ export default function Home() {
   const cited = topCited(6);
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "ProfilePage", url: `${SITE}/`, name: PERSON.full, mainEntity: { "@id": `${SITE}/#person` } }) }} />
       <Hero />
 
       {/* the big sentence that fills in (after Money in Check) */}

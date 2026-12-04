@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CONTACT_TOPICS, PERSON } from "@/lib/content";
 import { Arrow } from "@/components/Bits";
 
-export const metadata: Metadata = { title: "Contact", description: `Write to ${PERSON.full} at ${PERSON.uni}.` };
+export const metadata: Metadata = { title: "Contact", description: `Write to ${PERSON.full} at ${PERSON.uni}.`, alternates: { canonical: "/contact" } };
 
 const MAPQ = "Faculty of Pharmaceutical Sciences, Nnamdi Azikiwe University, Agulu, Anambra";
 
