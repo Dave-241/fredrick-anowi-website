@@ -136,10 +136,20 @@ export const METHOD = [
   { step: "Check safety", text: "Measure toxicity, so that a remedy that works is also safe to use." },
 ];
 
+export const INTERESTS = ["Pharmacognosy", "Phytochemistry", "Phytopharmacology", "Ethnopharmacology", "Natural product drug discovery"];
+
+export const FOCUS = [
+  { t: "Natural product extraction", d: "Drawing the active chemistry out of leaves, bark, roots and seeds." },
+  { t: "Biological activity screening", d: "Finding out what an extract does against microbes, fever, pain and disease." },
+  { t: "Pharmacological safety", d: "Acute toxicity profiling, so a remedy that works is also safe." },
+  { t: "Therapeutic lead identification", d: "Pointing to the plant compounds worth developing into medicines." },
+];
+
 export const BIO = [
   "Prof. Sir Fredrick Chinedu Anowi is Professor of Pharmacognosy and Traditional Medicine in the Faculty of Pharmaceutical Sciences, Nnamdi Azikiwe University, Agulu campus.",
   "He qualified as a pharmacist at the University of Nigeria, Nsukka in 1983 and spent nineteen years in industry as a Superintendent Pharmacist before entering the university. He holds an M.Sc. in Toxicology from the University of Port Harcourt, and an M.Pharm and Ph.D. in Pharmacognosy from Nnamdi Azikiwe University.",
-  "His research is on Nigerian medicinal plants used in healing infectious, communicable and non-communicable diseases, and in the well-being of patients. He takes these plants into the laboratory: their chemistry, whether they work, and whether they are safe. He has written more than seventy papers and supervises master's and doctoral students.",
+  "His research is on Nigerian medicinal plants used in healing infectious, communicable and non-communicable diseases, and in the well-being of patients. It bridges traditional knowledge of these plants and modern pharmacology: phytochemical screening, the isolation of bioactive compounds, and assessment of what they can do as medicines.",
+  "His papers look at how plant extracts act against microbes, diarrhoea, spasm, inflammation, pain and fever, in West African plants such as Buchholzia coriacea, Nauclea latifolia, Pterocarpus santalinoides and Kigelia africana. The aim is to validate and standardise traditional herbal medicines for future drug discovery and development. He has written more than seventy papers and supervises master's and doctoral students.",
   "He headed the Department of Pharmacognosy and Traditional Medicine from 2018 to 2021 and earlier headed Pharmaceutics and Pharmaceutical Microbiology at Madonna University. Outside the laboratory he has served as President of Ogidi Union Nigeria and is a Knight of St. Mulumba.",
 ];
 

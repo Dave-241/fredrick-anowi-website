@@ -1247,3 +1247,14 @@ html, body { max-width: 100%; overflow-x: clip; }
 
 /* Text for search engines and screen readers that is already shown visually nearby */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Research interests and focus areas */
+.r-int { margin-top: 28px; }
+.r-int span { font-size: .95rem; }
+.focus { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.focus li { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px 22px; }
+.focus span { display: block; font-size: .85rem; font-weight: 600; color: var(--muted, #5b6470); margin-bottom: 14px; font-variant-numeric: tabular-nums; }
+.focus h3 { margin: 0 0 8px; font-family: var(--serif); font-weight: 400; font-size: 1.45rem; line-height: 1.2; }
+.focus p { margin: 0; font-size: .98rem; line-height: 1.5; color: var(--ink2); }
+@media (max-width: 960px) { .focus { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .focus { grid-template-columns: minmax(0, 1fr); gap: 12px; } }

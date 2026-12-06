@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AREAS, METHOD, PUBS, SPECIMENS, papersFor } from "@/lib/content";
+import { AREAS, METHOD, PUBS, SPECIMENS, papersFor, FOCUS, INTERESTS } from "@/lib/content";
 import Botanical from "@/components/Botanical";
 import PlantList from "@/components/PlantList";
 import { ArrowSvg, Doodle } from "@/components/Bits";
@@ -22,6 +22,14 @@ export default function Research() {
         <p className="label rv">Research</p>
         <h1 className="rv">Does the remedy <em>really work?</em></h1>
         <p className="lead rv" data-delay="120">Pharmacognosy is the study of medicines that come from plants and other natural sources. His research is on Nigerian medicinal plants used in healing infectious, communicable and non-communicable diseases, and in the well-being of patients: what is in them, what they do and whether they are safe.</p>
+        <div className="chips rv r-int" data-delay="200" aria-label="Research interests">{INTERESTS.map((x) => <span key={x}>{x}</span>)}</div>
+      </section>
+
+      <section className="sec wrap">
+        <div className="sec-h"><p className="label rv">Focus areas</p><h2 className="h2 rv">From traditional knowledge <em>to drug discovery.</em></h2></div>
+        <ol className="focus">
+          {FOCUS.map((f, i) => <li key={f.t} className="rv" data-delay={String(i * 70)}><span>{String(i + 1).padStart(2, "0")}</span><h3>{f.t}</h3><p>{f.d}</p></li>)}
+        </ol>
       </section>
 
       <section className="sec wrap r-areas">

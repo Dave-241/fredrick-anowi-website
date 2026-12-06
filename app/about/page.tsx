@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BIO, COMMUNITY, CONFERENCES, EDUCATION, HISTORY, MEMBERSHIPS, PERSON, SERVICE } from "@/lib/content";
+import { BIO, COMMUNITY, INTERESTS, CONFERENCES, EDUCATION, HISTORY, MEMBERSHIPS, PERSON, SERVICE } from "@/lib/content";
 import Botanical from "@/components/Botanical";
 
 export const metadata: Metadata = { title: "About", description: `About ${PERSON.full}: pharmacist since 1983, Professor of Pharmacognosy and Traditional Medicine at Nnamdi Azikiwe University.`, alternates: { canonical: "/about" } };
@@ -62,6 +62,8 @@ export default function About() {
           <p className="label rv">His story</p>
           <p className="ab-first rv">{BIO[0]}</p>
           {BIO.slice(1).map((p, i) => <p key={i} className="rv">{p}</p>)}
+          <p className="label rv" style={{ marginTop: 32 }}>Research interests</p>
+          <div className="chips rv">{INTERESTS.map((x) => <span key={x}>{x}</span>)}</div>
         </div>
       </section>
 
