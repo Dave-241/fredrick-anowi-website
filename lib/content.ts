@@ -72,7 +72,7 @@ export const STATEMENT =
 /* The trail on the home page: his road from a pharmacy internship to a professorship. */
 export const JOURNEY = [
   { year: "1983", title: "B.Pharm, University of Nigeria, Nsukka", text: "Qualifies as a pharmacist and starts his internship at General Hospital, Onitsha." },
-  { year: "1987", title: "Nineteen years in industry", text: "Superintendent Pharmacist, Cromwell Pharmaceutical & Chemical Co. Ltd., until 2006." },
+  { year: "1987", title: "Nineteen years in industry", text: "With SPDC (Shell) in Port Harcourt, Warri and Lagos until 1999, then Superintendent Pharmacist at Cromwell Pharmaceuticals & Chemical Co. Ltd. until 2006." },
   { year: "2002", title: "M.Sc. Toxicology, University of Port Harcourt", text: "Learns how to measure how safe a remedy is, not just how strong." },
   { year: "2006", title: "Madonna University, Elele", text: "Joins the academy as a lecturer and heads Pharmaceutics & Pharmaceutical Microbiology." },
   { year: "2008", title: "Nnamdi Azikiwe University", text: "Comes home to the Faculty of Pharmaceutical Sciences, Agulu." },
@@ -147,7 +147,7 @@ export const FOCUS = [
 
 export const BIO = [
   "Prof. Sir Fredrick Chinedu Anowi is Professor of Pharmacognosy and Traditional Medicine in the Faculty of Pharmaceutical Sciences, Nnamdi Azikiwe University, Agulu campus.",
-  "He qualified as a pharmacist at the University of Nigeria, Nsukka in 1983 and spent nineteen years in industry as a Superintendent Pharmacist before entering the university. He holds an M.Sc. in Toxicology from the University of Port Harcourt, and an M.Pharm and Ph.D. in Pharmacognosy from Nnamdi Azikiwe University.",
+  "He qualified as a pharmacist at the University of Nigeria, Nsukka in 1983 and spent nineteen years in industry before entering the university: with the Shell Petroleum Development Company (SPDC) in Port Harcourt, Warri and Lagos from 1987 to 1999, then as Superintendent Pharmacist at Cromwell Pharmaceuticals and Chemical Company Ltd from 2000 to 2006. He holds an M.Sc. in Toxicology from the University of Port Harcourt, and an M.Pharm and Ph.D. in Pharmacognosy from Nnamdi Azikiwe University.",
   "His research is on Nigerian medicinal plants used in healing infectious, communicable and non-communicable diseases, and in the well-being of patients. It bridges traditional knowledge of these plants and modern pharmacology: phytochemical screening, the isolation of bioactive compounds, and assessment of what they can do as medicines.",
   "His papers look at how plant extracts act against microbes, diarrhoea, spasm, inflammation, pain and fever, in West African plants such as Buchholzia coriacea, Nauclea latifolia, Pterocarpus santalinoides and Kigelia africana. The aim is to validate and standardise traditional herbal medicines for future drug discovery and development. He has written more than seventy papers and supervises master's and doctoral students.",
   "He headed the Department of Pharmacognosy and Traditional Medicine from 2018 to 2021 and earlier headed Pharmaceutics and Pharmaceutical Microbiology at Madonna University. Outside the laboratory he has served as President of Ogidi Union Nigeria and is a Knight of St. Mulumba.",
@@ -166,7 +166,8 @@ export const CAREER = [
   { when: "2018 – 21", role: "Head of Department, Pharmacognosy & Traditional Medicine", where: "Nnamdi Azikiwe University" },
   { when: "2008 – 20", role: "Lecturer II → Lecturer I → Senior Lecturer", where: "Nnamdi Azikiwe University" },
   { when: "2006 – 08", role: "Lecturer, then Senior Lecturer & Head of Pharmaceutics and Pharmaceutical Microbiology", where: "Madonna University, Elele" },
-  { when: "1987 – 2006", role: "Superintendent Pharmacist", where: "Cromwell Pharm. & Chem. Co. Ltd." },
+  { when: "2000 – 06", role: "Superintendent Pharmacist", where: "Cromwell Pharmaceuticals & Chemical Co. Ltd." },
+  { when: "1987 – 99", role: "Shell Petroleum Development Company (SPDC)", where: "Port Harcourt, Warri and Lagos" },
   { when: "1984 – 85", role: "NYSC Pharmacist", where: "Isikwuator General Hospital" },
   { when: "1983 – 84", role: "Pharmacy intern", where: "General Hospital, Onitsha" },
 ];
@@ -177,7 +178,8 @@ export const HISTORY = [
   { y: "1983", kind: "Degree", t: "B.Pharm, University of Nigeria, Nsukka", d: "Qualifies as a pharmacist." },
   { y: "1983", kind: "Work", t: "Pharmacy intern, General Hospital, Onitsha", d: "His first year on the job, 1983 – 84." },
   { y: "1984", kind: "Work", t: "NYSC pharmacist, Isikwuator General Hospital", d: "National service, 1984 – 85." },
-  { y: "1987", kind: "Work", t: "Superintendent Pharmacist, Cromwell Pharm. & Chem. Co. Ltd.", d: "Nineteen years in industry, until 2006." },
+  { y: "1987", kind: "Work", t: "Shell Petroleum Development Company (SPDC)", d: "Port Harcourt, Warri and Lagos, 1987 – 99. The start of nineteen years in industry." },
+  { y: "2000", kind: "Work", t: "Superintendent Pharmacist, Cromwell Pharmaceuticals & Chemical Co. Ltd.", d: "2000 – 06." },
   { y: "2002", kind: "Degree", t: "M.Sc. Pharmacology (Toxicology), University of Port Harcourt", d: "Learns how to measure how safe a remedy is, not just how strong." },
   { y: "2006", kind: "Work", t: "Madonna University, Elele", d: "Lecturer, then Senior Lecturer and Head of Pharmaceutics and Pharmaceutical Microbiology, 2006 – 08." },
   { y: "2008", kind: "Work", t: "Nnamdi Azikiwe University", d: "Joins the Faculty of Pharmaceutical Sciences, Agulu. Lecturer II, Lecturer I, then Senior Lecturer." },
