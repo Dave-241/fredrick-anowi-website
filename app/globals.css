@@ -285,8 +285,9 @@ html:not(.seen) .hero-portrait img { animation-delay: 2s; }
 .foot-grid a:hover { background-size: 100% 1px; }
 .foot-id { display: flex; flex-direction: column; gap: 16px; font-size: .95rem; color: var(--ink2); }
 .foot-giant { font-size: clamp(5rem, 21vw, 19rem); line-height: .78; font-weight: 380; letter-spacing: -0.05em; text-align: center; color: var(--ink); font-variation-settings: "opsz" 144, "WONK" 1; margin-top: 10px; user-select: none; }
-.foot-base { display: flex; justify-content: space-between; gap: 20px; padding-top: 18px; font-size: .88rem; color: var(--muted); border-top: 1px solid var(--line); }
+.foot-base { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px 20px; padding-top: 18px; font-size: .88rem; color: var(--muted); border-top: 1px solid var(--line); }
 .totop:hover { color: var(--ink); }
+.foot-base { --gx-credit: var(--ink); }
 
 /* ---------------- paper sheet ---------------- */
 .sheet-wrap { position: fixed; inset: 0; z-index: 150; pointer-events: none; }

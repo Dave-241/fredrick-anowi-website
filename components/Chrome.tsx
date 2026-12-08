@@ -7,6 +7,7 @@ import Logo, { Seal } from "./Logo";
 import Botanical from "./Botanical";
 import Landscape from "./Landscape";
 import { Arrow, ArrowSvg } from "./Bits";
+import GxCredit from "./GxCredit";
 
 export function TopBar() {
   const path = usePathname();
@@ -125,6 +126,7 @@ export function Footer() {
         <div className="foot-giant" aria-hidden>Anowi</div>
         <div className="foot-base">
           <span>© {new Date().getFullYear()} {PERSON.full}</span>
+          <GxCredit />
           <button className="totop" onClick={() => { const l = (window as any).__lenis; l ? l.scrollTo(0) : scrollTo({ top: 0, behavior: "smooth" }); }}>Back to top <ArrowSvg d="up" /></button>
         </div>
       </div>
