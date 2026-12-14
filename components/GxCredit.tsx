@@ -2,7 +2,7 @@
 export default function GxCredit() {
   return (
     <a
-      href="https://genxhouse.com"
+      href="https://agency.genxhouse.com"
       target="_blank"
       rel="noopener"
       aria-label="Designed and developed by Gen X House. Davis Isibor, Founder"
