@@ -41,7 +41,7 @@ export default async function Paper({ params }: { params: Promise<{ slug: string
       {
         "@type": "ScholarlyArticle", headline: p.title, name: p.title, datePublished: String(p.year), url, mainEntityOfPage: url,
         author: authorList(p).map((a) => (/anowi/i.test(a) ? { "@id": `${SITE}/#person` } : { "@type": "Person", name: a })),
-        ...(p.journal ? { isPartOf: { "@type": p.kind === "conference" ? "Event" : "Periodical", name: p.journal } } : {}),
+        ...(p.journal ? { isPartOf: { "@type": p.kind === "conference" ? "CreativeWork" : "Periodical", name: p.journal } } : {}),
         ...(p.doi ? { identifier: { "@type": "PropertyValue", propertyID: "DOI", value: p.doi }, sameAs: `https://doi.org/${p.doi}` } : {}),
         ...(p.plant ? { about: p.plant } : {}),
       },
